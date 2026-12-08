@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://fridreich707-bit.github.io/ornek/sitemap.xml
