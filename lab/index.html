@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ornek Transformations Lab</title>
+<meta name="claude:search" content="An interactive geometry website about transformations of the coordinate plane: translation, rotation, reflection and homothety (enlargement and reduction), in English, Russian and Kazakh. Users pick a shape and parameters, drag points, scrub or play the animation on a large grid and read an auto-written step-by-step explanation with a coordinate table. Includes lessons, real-life problems, a practice quiz, a trilingual glossary and textbook links. Styled like a Kazakh felt rug with blue, red and gold ornament borders.">
+<meta name="description" content="Interactive geometric transformations lab: translation by a vector, rotation about a centre, reflection in a line and homothety (enlargement and reduction). Animated, with coordinate rules, step-by-step explanations, real-life problems, quiz and textbooks. English, Russian, Kazakh.">
+<meta name="keywords" content="geometric transformations, translation, rotation, reflection, homothety, dilation, enlargement, reduction, scale factor, coordinate plane, MYP mathematics, geometry grade 9, преобразования плоскости, параллельный перенос, поворот, осевая симметрия, гомотетия, түрлендірулер, параллель көшіру, бұру, осьтік симметрия">
+<meta name="author" content="Sanzhar Nurlan">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ornek Transformations Lab">
+<meta property="og:description" content="Animate translations, rotations, reflections and enlargements on the coordinate plane, with step-by-step explanations in English, Russian and Kazakh.">
+<meta name="twitter:card" content="summary">
+
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Ornek Transformations Lab","description":"Interactive lab and lessons on geometric transformations: translation, rotation, reflection and homothety (enlargement and reduction).","educationalLevel":"Grade 9, MYP Year 5","learningResourceType":["interactive simulation","lesson","quiz"],"inLanguage":["en","ru","kk"],"teaches":["translation","rotation","reflection","homothety","scale factor","similarity","isometry"],"author":{"@type":"Person","name":"Sanzhar Nurlan"},"isAccessibleForFree":true}</script>
+<script>window.DEF_LANG='en';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool with a sense of occasion: precise maths, warm Kazakh craft
+   IDEA a felt rug (syrmak) with ornament borders that frames a live coordinate grid
+   PICTURE the large animated plane: blue pre-image, red image, gold construction lines
+   COLOUR white ground, Kazakh sky blue fields, syrmak red for images, gold for guides; night is deep teal-black
+   TYPE Unbounded display + Golos Text (Latin + Kazakh Cyrillic)
+   LAYOUT laptop: plane + player left, controls right, working below; phone: plane sticks on top while controls scroll */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#06161d);--ink:light-dark(#0d1b22,#e8f3f6);--mute:light-dark(#4f636b,#9ab0b8);--line:light-dark(#d5e3e8,#1c3540);--sur:light-dark(#f1f8fa,#0b222b);--sky:light-dark(#0090b5,#22b8dc);--skyf:light-dark(#0090b52e,#22b8dc33);--red:light-dark(#c4262e,#ff6b6b);--redf:light-dark(#c4262e2b,#ff6b6b30);--gold:light-dark(#c98b00,#ffc53d);--band:light-dark(#0090b5,#0a3442);--onband:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:var(--hh,90px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Golos Text",sans-serif;font-weight:700;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--sky)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:var(--band);color:var(--onband)}
+.topin{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font:700 19px Unbounded,sans-serif;flex:none}
+.logo svg{width:34px;height:34px}
+.nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;color:inherit;text-decoration:none;padding:10px 10px;border-radius:8px;font-weight:600;font-size:15px;white-space:nowrap}
+.nav a:hover{background:#ffffff26}
+.lang{display:flex;flex:none;border:1px solid #ffffff66;border-radius:10px;overflow:hidden}
+.lang button{border:0;background:none;color:#fff;font-weight:700;font-size:14px;min-height:38px;min-width:46px;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:#006c88}
+.orn{height:22px;background:var(--band) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='22'%3E%3Cpath d='M24 20C24 9 15 4 10 8C6 11 9 16 13 14M24 20C24 9 33 4 38 8C42 11 39 16 35 14' fill='none' stroke='%23ffc53d' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center;border-top:1px solid #ffffff33}
+@media(max-width:1060px){.nav{order:3;width:100%;margin:0}.lang{margin-left:auto}.topin{gap:4px 12px}}
+</style>
+<header class="top" id="top">
+  <div class="topin">
+    <a class="logo" href="/ornek/" aria-label="Ornek"><svg viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="1" width="32" height="32" rx="7" fill="#ffffff22"/><path d="M17 27C17 15 9 9 6 13C4 16 7 19 10 17M17 27C17 15 25 9 28 13C30 16 27 19 24 17" fill="none" stroke="#ffc53d" stroke-width="2.6" stroke-linecap="round"/></svg>Ornek</a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#lab" data-i="nLab">Lab</a><a href="#learn" data-i="nL1">Learn 2.1</a><a href="#homothety" data-i="nL2">Learn 2.2</a><a href="#real" data-i="nReal">Real life</a><a href="#practice" data-i="nPr">Practice</a><a href="#glossary" data-i="nGl">Glossary</a><a href="#books" data-i="nBk">Books</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language"><button data-lang="en" aria-pressed="true">EN</button><button data-lang="ru" aria-pressed="false">РУ</button><button data-lang="kz" aria-pressed="false">ҚАЗ</button></div>
+  </div>
+  <div class="orn" aria-hidden="true"></div>
+</header>
+
+<style>
+.labhead{margin-bottom:14px}
+.labhead h1{font-size:clamp(28px,4vw,44px)}
+.labhead p{margin:4px 0 0;color:var(--mute);max-width:70ch}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:16px;align-items:start}
+.figcol{display:flex;flex-direction:column;gap:8px}
+.fig{position:relative;min-height:300px;aspect-ratio:1.3/1;max-height:min(72vh,calc(100vh - 300px));border-radius:16px;border:1px solid var(--line);background:var(--bg);overflow:hidden;touch-action:none}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;user-select:none}
+.figtag{position:absolute;left:10px;top:10px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.figtag span{background:var(--sur);border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:13px;font-weight:600}
+.figtag .p{color:var(--sky)}.figtag .i{color:var(--red)}
+.ztools{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.ztools button{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:700;font-size:20px;cursor:pointer;line-height:1}
+.hint{position:absolute;left:10px;bottom:10px;font-size:13px;color:var(--mute);background:var(--bg);padding:2px 8px;border-radius:6px;pointer-events:none;max-width:calc(100% - 20px)}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.player{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--sur);border:1px solid var(--line);border-radius:14px;padding:8px 10px}
+.player .btn.go{min-width:132px}
+.player input[type=range]{flex:1 1 160px;accent-color:var(--red)}
+.pct{font-weight:700;font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+.spd{display:flex;gap:4px}
+.spd .chip{min-height:36px;padding:0 9px;font-size:14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tools .btn{min-height:42px}
+.checks{display:flex;gap:14px;flex-wrap:wrap;font-size:15px;margin-left:auto}
+.checks label{display:flex;gap:6px;align-items:center;cursor:pointer}
+.checks input{width:18px;height:18px;accent-color:var(--sky)}
+.kbd{font-size:13px;color:var(--mute);margin:0}
+@media(max-width:960px){.lab{grid-template-columns:minmax(0,1fr)}.figcol{position:sticky;top:var(--hh,100px);z-index:5;background:var(--bg);padding-bottom:6px}.fig{aspect-ratio:auto;height:max(240px,40vh);max-height:none}.kbd{display:none}.tools{display:none}.player{padding:6px 8px}}
+@media(max-width:960px){.mtools{display:flex!important}}
+.panel{display:flex;flex-direction:column;gap:12px}
+.box{background:var(--sur);border:1px solid var(--line);border-radius:14px;padding:14px}
+.lbl{font-size:13px;font-weight:700;color:var(--mute);margin:0 0 8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;font-size:15px}
+.chip:hover{border-color:var(--sky)}
+.chip[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#fff}
+.tt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tt button{min-height:62px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer;display:flex;align-items:center;gap:8px;padding:6px 10px;text-align:left;font-weight:700;font-size:15px;line-height:1.15;position:relative}
+.tt button small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.tt button svg{width:34px;height:34px;flex:none}
+.tt button i{position:absolute;right:7px;top:5px;font-style:normal;font-size:12px;color:var(--mute)}
+.tt button[aria-pressed=true]{border:2px solid var(--red);background:var(--redf)}
+.row{display:grid;grid-template-columns:78px minmax(0,1fr) auto;align-items:center;gap:8px;margin:6px 0}
+.row label{font-weight:600;font-size:15px}
+.num{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;background:var(--bg);overflow:hidden}
+.num button{width:34px;min-height:40px;border:0;background:none;font-weight:700;font-size:18px;cursor:pointer}
+.num button:hover{background:var(--sur)}
+.num input{width:58px;border:0;background:none;text-align:center;font-size:16px;font-weight:700;min-height:40px;-moz-appearance:textfield}
+.num input::-webkit-inner-spin-button{display:none}
+input[type=range]{width:100%;accent-color:var(--red);height:30px}
+.note{margin:4px 0 0;font-size:14px;color:var(--mute)}
+details.box summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:28px}
+details.box summary::after{content:"▾";color:var(--mute)}
+details[open].box summary::after{content:"▴"}
+.vlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:10px}
+.vrow{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--sky)}
+.vrow input{width:52px;min-height:38px;border-radius:8px;border:1px solid var(--line);background:var(--bg);text-align:center;font-size:16px;color:var(--ink)}
+.btn{min-height:46px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:0 14px}
+.btn:hover{border-color:var(--sky)}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.go{background:var(--red);border-color:var(--red);color:#fff}
+.mtools{display:none;flex-wrap:wrap;gap:8px}
+.mtools .btn{flex:1 1 auto;min-height:42px}
+</style>
+<section class="band" id="lab" style="padding-top:20px">
+<div class="wrap">
+  <div class="labhead">
+    <h1 data-i="labH">Transformations lab</h1>
+    <p data-i="labP">Pick a move and its numbers, then press Play. Drag blue points to change the figure and red points to change the move.</p>
+  </div>
+  <div class="lab">
+    <div class="figcol">
+      <div class="fig" id="fig"><svg id="plane" role="img" aria-label="Coordinate plane"></svg>
+        <div class="figtag"><span class="p" data-i="tagPre">Pre-image</span><span class="i" data-i="tagImg">Image</span><span id="tagName"></span></div>
+        <div class="ztools"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">−</button></div>
+        <div class="hint" id="hint" data-i="hint">Blue points: figure · Red points: the move</div>
+      </div>
+      <div class="player">
+        <button class="btn go" id="play">▶ Play</button>
+        <input type="range" id="scrub" min="0" max="1000" step="1" aria-label="Animation progress">
+        <span class="pct" id="pct">100%</span>
+        <div class="spd" id="spd"><button class="chip" data-sp="0.5">0.5×</button><button class="chip" data-sp="1">1×</button><button class="chip" data-sp="2">2×</button></div>
+      </div>
+      <div class="tools">
+        <button class="btn" id="undo" data-i="undo">Undo</button><button class="btn" id="redo" data-i="redo">Redo</button><button class="btn" id="again" data-i="again">Apply again</button><button class="btn" id="reset" data-i="reset">Reset</button>
+        <div class="checks"><label><input type="checkbox" id="gd" checked> <span data-i="gd">Construction lines</span></label><label><input type="checkbox" id="lb" checked> <span data-i="lb">Labels</span></label></div>
+      </div>
+      <p class="kbd" data-i="kbd">Keys: 1–4 choose a move · Space play/pause · ← → scrub · Z undo · Y redo</p>
+    </div>
+    <div class="panel">
+      <div class="mtools"><button class="btn" id="undo2" data-i="undo">Undo</button><button class="btn" id="again2" data-i="again">Apply again</button><button class="btn" id="reset2" data-i="reset">Reset</button></div>
+      <div class="box">
+        <p class="lbl" data-i="s1">1. Transformation</p>
+        <div class="tt" id="types">
+          <button data-t="trans"><i>1</i><svg viewBox="0 0 34 34"><path d="M4 26 10 14 15 26Z" fill="var(--skyf)" stroke="var(--sky)" stroke-width="2"/><path d="M19 20 25 8 30 20Z" fill="var(--redf)" stroke="var(--red)" stroke-width="2"/><path d="M11 22 21 15" stroke="var(--gold)" stroke-width="2"/></svg><span><span data-i="trans">Translation</span><small data-i="transS">slide by a vector</small></span></button>
+          <button data-t="rot"><i>2</i><svg viewBox="0 0 34 34"><path d="M17 17 28 17 24 8Z" fill="var(--skyf)" stroke="var(--sky)" stroke-width="2"/><path d="M17 17 17 28 26 24Z" fill="var(--redf)" stroke="var(--red)" stroke-width="2"/><circle cx="17" cy="17" r="2.5" fill="var(--gold)"/></svg><span><span data-i="rot">Rotation</span><small data-i="rotS">turn about a centre</small></span></button>
+          <button data-t="refl"><i>3</i><svg viewBox="0 0 34 34"><path d="M17 3V31" stroke="var(--gold)" stroke-width="2" stroke-dasharray="3 3"/><path d="M13 9 5 24 13 24Z" fill="var(--skyf)" stroke="var(--sky)" stroke-width="2"/><path d="M21 9 29 24 21 24Z" fill="var(--redf)" stroke="var(--red)" stroke-width="2"/></svg><span><span data-i="refl">Reflection</span><small data-i="reflS">flip in a line</small></span></button>
+          <button data-t="dil"><i>4</i><svg viewBox="0 0 34 34"><path d="M4 30 9 22 12 30Z" fill="var(--skyf)" stroke="var(--sky)" stroke-width="2"/><path d="M4 30 18 8 26 30Z" fill="var(--redf)" stroke="var(--red)" stroke-width="2"/><circle cx="4" cy="30" r="2.5" fill="var(--gold)"/></svg><span><span data-i="dil">Homothety</span><small data-i="dilS">enlarge or reduce</small></span></button>
+        </div>
+      </div>
+      <div class="box">
+        <p class="lbl" data-i="s2">2. Parameters</p>
+        <div id="pTrans">
+          <div class="row"><label for="va">a (→)</label><input type="range" id="va" min="-10" max="10" step="1"><div class="num" data-for="va"><button data-d="-1" aria-label="minus">−</button><input type="number" id="na" step="1"><button data-d="1" aria-label="plus">+</button></div></div>
+          <div class="row"><label for="vb">b (↑)</label><input type="range" id="vb" min="-10" max="10" step="1"><div class="num" data-for="vb"><button data-d="-1" aria-label="minus">−</button><input type="number" id="nb" step="1"><button data-d="1" aria-label="plus">+</button></div></div>
+          <p class="note" data-i="trNote">Tip: drag a red vertex to set the vector.</p>
+        </div>
+        <div id="pRot" hidden>
+          <div class="seg" id="angs"></div>
+          <div class="row"><label for="ang" data-i="angL">Angle θ</label><input type="range" id="ang" min="-360" max="360" step="5"><div class="num" data-for="ang"><button data-d="-5" aria-label="minus">−</button><input type="number" id="nang" step="1"><button data-d="5" aria-label="plus">+</button></div></div>
+          <p class="note" data-i="angNote">Positive θ = anticlockwise, negative θ = clockwise. Drag a red vertex around the centre.</p>
+        </div>
+        <div id="pRefl" hidden>
+          <div class="seg" id="lines"></div>
+          <div class="row" id="kRow"><label for="lk">k</label><input type="range" id="lk" min="-9" max="9" step="1"><div class="num" data-for="lk"><button data-d="-1" aria-label="minus">−</button><input type="number" id="nlk" step="1"><button data-d="1" aria-label="plus">+</button></div></div>
+        </div>
+        <div id="pDil" hidden>
+          <div class="seg" id="ks"></div>
+          <div class="row"><label for="hk">k</label><input type="range" id="hk" min="-3" max="3" step="0.25"><div class="num" data-for="hk"><button data-d="-0.25" aria-label="minus">−</button><input type="number" id="nhk" step="any"><button data-d="0.25" aria-label="plus">+</button></div></div>
+          <p class="note" data-i="dilNote">Drag a red vertex along its gold ray to change k.</p>
+        </div>
+        <div id="pCen" hidden style="margin-top:10px">
+          <p class="lbl" style="margin-bottom:4px" data-i="cenL">Centre P (or drag the gold point)</p>
+          <div class="seg" style="align-items:center"><label class="vrow" style="color:var(--gold)">x <input type="number" id="cx" step="1"></label><label class="vrow" style="color:var(--gold)">y <input type="number" id="cy" step="1"></label><button class="chip" id="toO" data-i="toO">Origin O</button></div>
+        </div>
+      </div>
+      <details class="box" id="figbox" open>
+        <summary data-i="s3">3. Figure and vertices</summary>
+        <div class="seg" id="shapes" style="margin-top:10px"></div>
+        <div class="vlist" id="vlist"></div>
+        <div class="seg" style="margin-top:8px"><button class="chip" id="addV" data-i="addV">+ Vertex</button><button class="chip" id="delV" data-i="delV">− Vertex</button></div>
+      </details>
+    </div>
+  </div>
+</div>
+</section>
+
+<style>
+.work{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+@media(max-width:860px){.work{grid-template-columns:minmax(0,1fr)}}
+.rule{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.rule .big{font:700 clamp(20px,2.4vw,26px) Unbounded,sans-serif;color:var(--red)}
+.mx1{grid-template-columns:auto!important}
+.mx{vertical-align:middle;display:inline-grid;grid-template-columns:auto auto;gap:0 14px;padding:2px 10px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:6px;font-variant-numeric:tabular-nums;text-align:right}
+.steps{margin:0;padding-left:22px}
+.steps li{margin:0 0 8px}
+.steps code{font-family:inherit;font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:0 5px;overflow-wrap:anywhere}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:13px;color:var(--mute)}
+#working th:not(:first-child){text-align:right}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+.props{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.props span{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:600}
+.props .y{border-color:var(--sky);color:var(--sky)}.props .w{border-color:var(--red);color:var(--red)}
+.whead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.whead h2{font-size:clamp(22px,2.6vw,30px)}
+.cnote{margin:0 0 12px;padding:8px 12px;border-radius:10px;border:1px solid var(--gold);font-size:15px}
+</style>
+<section class="band" id="working" style="padding-top:0">
+<div class="wrap">
+  <div class="whead"><h2 data-i="workH">Working, step by step</h2><button class="btn" id="copy" data-i="copy">Copy explanation</button></div>
+  <p class="cnote" id="cnote" data-i="cnote" hidden>For criterion C your written explanation must be in English: switch to EN before copying.</p>
+  <div class="work">
+    <div class="box">
+      <div class="rule"><div><p class="lbl" data-i="wNoteL">Notation</p><div class="big" id="wNote"></div></div><div><p class="lbl" data-i="wRuleL">Mapping rule</p><div id="wRule" style="font-weight:700;font-size:18px"></div></div><div id="wMxBox"><p class="lbl" data-i="wMxL">Matrix form</p><div id="wMx"></div></div></div>
+      <ol class="steps" id="wSteps" style="margin-top:14px"></ol>
+    </div>
+    <div class="box">
+      <p class="lbl" data-i="coordsT">Coordinates (table form)</p>
+      <div class="tbl"><table><thead id="wHead"></thead><tbody id="wBody"></tbody></table></div>
+      <div class="props" id="wProps"></div>
+      <p id="wAcc" style="font-size:14px;color:var(--mute);margin:12px 0 0"></p>
+    </div>
+  </div>
+</div>
+</section>
+
+<style>
+.alt{background:var(--sur);border-block:1px solid var(--line)}
+.sh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:22px}
+.sh h2{font-size:clamp(26px,3.4vw,40px)}
+.sh p{margin:0;color:var(--mute);max-width:62ch}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card h3{font-size:19px}
+.card svg.ill{width:100%;height:150px;border-radius:10px;background:var(--sur)}
+.card p{margin:0}
+.formula{font-weight:700;background:var(--sur);border-radius:10px;padding:10px 12px;line-height:1.7}
+.ex{font-size:15px;border-left:3px solid var(--gold);padding-left:10px}
+.sm{font-size:15px;color:var(--mute)}
+.mini{margin-top:auto}
+.anim1{animation:slide 3s ease-in-out infinite alternate}
+.anim2{transform-origin:60px 110px;animation:turn 3s ease-in-out infinite alternate}
+.anim3{transform-origin:150px 0;animation:flip 3s ease-in-out infinite alternate}
+.anim4{transform-origin:40px 130px;animation:grow 3s ease-in-out infinite alternate}
+@keyframes slide{to{transform:translate(130px,-50px)}}
+@keyframes turn{to{transform:rotate(-90deg)}}
+@keyframes flip{to{transform:scaleX(-1)}}
+@keyframes grow{to{transform:scale(2)}}
+</style>
+<section class="band alt" id="learn">
+<div class="wrap">
+  <div class="sh"><h2 data-i="l1H">2.1 Movements of the plane</h2><p data-i="l1P">A movement (isometry) moves every point of a figure but keeps all distances and angles. The image is congruent to the pre-image.</p></div>
+  <div class="cards">
+    <article class="card">
+      <svg class="ill" viewBox="0 0 300 150" aria-hidden="true"><path d="M30 130 90 130 50 80Z" fill="var(--skyf)" stroke="var(--sky)" stroke-width="2"/><g class="anim1"><path d="M30 130 90 130 50 80Z" fill="var(--redf)" stroke="var(--red)" stroke-width="2.5"/></g><path d="M50 80 180 30" stroke="var(--gold)" stroke-width="2" stroke-dasharray="5 4"/></svg>
+      <h3 data-i="trans">Translation</h3>
+      <p data-i="cTp">Every point moves the same distance in the same direction, given by a vector <b>v = (a, b)</b>.</p>
+      <div class="formula">T<sub>v</sub>: (x, y) → (x + a, y + b)</div>
+      <p class="ex" data-i="cTe">Example: A(2, −1) translated by v = (−3, 4) gives A′(2 − 3, −1 + 4) = A′(−1, 3).</p>
+      <p class="sm" data-i="cTn">Segments AA′, BB′, CC′ are equal and parallel. Orientation is kept.</p>
+      <button class="btn mini" data-load="trans" data-i="try">Try in the lab</button>
+    </article>
+    <article class="card">
+      <svg class="ill" viewBox="0 0 300 150" aria-hidden="true"><path d="M60 110 140 110 120 60Z" fill="var(--skyf)" stroke="var(--sky)" stroke-width="2"/><g class="anim2"><path d="M60 110 140 110 120 60Z" fill="var(--redf)" stroke="var(--red)" stroke-width="2.5"/></g><circle cx="60" cy="110" r="5" fill="var(--gold)"/></svg>
+      <h3 data-i="rot">Rotation</h3>
+      <p data-i="cRp">Every point turns through the same angle θ about a fixed centre P. Positive θ is anticlockwise.</p>
+      <div class="formula" data-i="cRf">About O: 90°: (x, y) → (−y, x)<br>180°: (x, y) → (−x, −y)<br>270° (−90°): (x, y) → (y, −x)</div>
+      <p class="ex" data-i="cRe">Example: A(3, 1) rotated 90° about O gives A′(−1, 3). Check: OA = OA′ = √10.</p>
+      <p class="sm" data-i="cRn">General rule: x′ = x cos θ − y sin θ, y′ = x sin θ + y cos θ. The centre is the only invariant point.</p>
+      <button class="btn mini" data-load="rot" data-i="try">Try in the lab</button>
+    </article>
+    <article class="card">
+      <svg class="ill" viewBox="0 0 300 150" aria-hidden="true"><path d="M150 0V150" stroke="var(--gold)" stroke-width="2" stroke-dasharray="6 5"/><path d="M80 130 130 130 100 60Z" fill="var(--skyf)" stroke="var(--sky)" stroke-width="2"/><g class="anim3"><path d="M80 130 130 130 100 60Z" fill="var(--redf)" stroke="var(--red)" stroke-width="2.5"/></g></svg>
+      <h3 data-i="cFh">Reflection (axial symmetry)</h3>
+      <p data-i="cFp">The mirror line ℓ is the perpendicular bisector of every segment AA′. Points on ℓ do not move.</p>
+      <div class="formula" data-i="cFf">x-axis: (x, y) → (x, −y) · y-axis: (x, y) → (−x, y)<br>y = x: (x, y) → (y, x) · y = −x: (x, y) → (−y, −x)<br>x = k: (x, y) → (2k − x, y)</div>
+      <p class="ex" data-i="cFe">Example: A(4, 1) reflected in x = 2 gives A′(2·2 − 4, 1) = A′(0, 1).</p>
+      <p class="sm" data-i="cFn">A reflection is a movement but it reverses orientation: clockwise ABC becomes anticlockwise A′B′C′.</p>
+      <button class="btn mini" data-load="refl" data-i="try">Try in the lab</button>
+    </article>
+  </div>
+</div>
+</section>
+
+<section class="band" id="homothety">
+<div class="wrap">
+  <div class="sh"><h2 data-i="l2H">2.2 Homothety: enlargement and reduction</h2><p data-i="l2P">A homothety changes size but not shape. The image is similar to the pre-image, not congruent (unless |k| = 1).</p></div>
+  <div class="cards">
+    <article class="card">
+      <svg class="ill" viewBox="0 0 300 150" aria-hidden="true"><path d="M40 130 290 30" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M40 130 290 130" stroke="var(--gold)" stroke-width="1.5" stroke-dasharray="4 4"/><path d="M80 130 120 130 100 105Z" fill="var(--skyf)" stroke="var(--sky)" stroke-width="2"/><g class="anim4"><path d="M80 130 120 130 100 105Z" fill="var(--redf)" stroke="var(--red)" stroke-width="1.5"/></g><circle cx="40" cy="130" r="5" fill="var(--gold)"/></svg>
+      <h3 data-i="hDh">Definition</h3>
+      <p data-i="hDp">Homothety H(P, k) with centre P and scale factor k ≠ 0 sends each point A to A′ on line PA so that <b>PA′ = k · PA</b> (as vectors).</p>
+      <div class="formula" data-i="hDf">Centre O: (x, y) → (kx, ky)<br>Centre P(p, q): (x, y) → (p + k(x − p), q + k(y − q))</div>
+      <button class="btn mini" data-load="dil" data-i="try">Try in the lab</button>
+    </article>
+    <article class="card">
+      <h3 data-i="hTh">What the scale factor tells you</h3>
+      <div class="tbl"><table>
+        <thead><tr><th data-i="hT0">Scale factor</th><th data-i="hT1">Result</th></tr></thead>
+        <tbody>
+          <tr><td>|k| &gt; 1</td><td data-i="hR1">enlargement</td></tr>
+          <tr><td>0 &lt; |k| &lt; 1</td><td data-i="hR2">reduction</td></tr>
+          <tr><td>k = 1</td><td data-i="hR3">identity (no change)</td></tr>
+          <tr><td>k &lt; 0</td><td data-i="hR4">image on the other side of P</td></tr>
+          <tr><td>k = −1</td><td data-i="hR5">same as rotation by 180°</td></tr>
+        </tbody></table></div>
+      <p data-i="hTp">Lengths and perimeters are multiplied by |k|, areas by k², and angles stay the same.</p>
+    </article>
+    <article class="card">
+      <h3 data-i="hWh">Worked example</h3>
+      <p class="ex" data-i="hW1">Triangle A(1, 1), B(3, 1), C(1, 2); homothety H(O, 3).</p>
+      <p>A′(3·1, 3·1) = A′(3, 3), B′(9, 3), C′(3, 6).</p>
+      <p data-i="hW3">AB = 2, A′B′ = 6 = 3 · AB. Area: 1 → 9 = 3² · 1.</p>
+      <p data-i="hW4">Similarity: every similarity transformation is a homothety followed by a movement, so similar figures can always be matched this way.</p>
+    </article>
+  </div>
+</div>
+</section>
+
+<style>
+.rl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.rl{grid-template-columns:minmax(0,1fr)}}
+.rl .card{gap:8px}
+.dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:15px}
+.dl dt{font-weight:700;color:var(--red);white-space:nowrap}
+.dl dd{margin:0}
+.ans{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ans input{width:110px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 10px;font-size:16px}
+.fb{font-weight:700}
+.fb.ok{color:var(--sky)}.fb.no{color:var(--red)}
+</style>
+<section class="band alt" id="real">
+<div class="wrap">
+  <div class="sh"><h2 data-i="rH">Transformations in real life</h2><p data-i="rP">Each problem follows the same path: identify the elements, choose a strategy, apply it, judge the accuracy and check that the answer makes sense.</p></div>
+  <div class="rl" id="rlist"></div>
+</div>
+</section>
+
+<style>
+.quiz{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:860px){.quiz{grid-template-columns:minmax(0,1fr)}}
+.q{font:700 clamp(20px,2.4vw,26px)/1.3 Unbounded,sans-serif;margin:0}
+.score{display:flex;gap:24px;flex-wrap:wrap}
+.score b{display:block;font:700 40px Unbounded,sans-serif;color:var(--red)}
+</style>
+<section class="band" id="practice">
+<div class="wrap">
+  <div class="sh"><h2 data-i="pH">Practice</h2><p data-i="pP">New random question every time. Type the coordinates of the image point.</p></div>
+  <div class="quiz">
+    <div class="box" style="padding:20px">
+      <p class="q" id="qText"></p>
+      <form class="ans" id="qForm" style="margin-top:14px"><label>x′ <input type="number" step="any" id="qx" required></label><label>y′ <input type="number" step="any" id="qy" required></label><button class="btn go" data-i="check">Check</button><button type="button" class="btn" id="qNew" data-i="qNew">New question</button></form>
+      <p class="fb" id="qFb" style="margin:12px 0 0"></p>
+      <p id="qSol" style="margin:6px 0 0"></p>
+    </div>
+    <div class="box" style="padding:20px">
+      <div class="score"><div><b id="sOk">0</b><span data-i="sc1">correct</span></div><div><b id="sAll">0</b><span data-i="sc2">answered</span></div><div><b id="sSt">0</b><span data-i="sc3">streak</span></div></div>
+      <p style="color:var(--mute);margin:12px 0 0" data-i="tip">Tip: draw the point on the lab grid first, then use the rule. Rotations are anticlockwise unless the angle is negative.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band alt" id="glossary">
+<div class="wrap">
+  <div class="sh"><h2 data-i="gH">Glossary</h2><p data-i="gP">Mathematical terms in English, Russian and Kazakh.</p></div>
+  <div class="tbl box" style="padding:6px 10px"><table class="stack"><thead><tr><th>English</th><th>Русский</th><th>Қазақша</th></tr></thead><tbody id="gl"></tbody></table></div>
+</div>
+</section>
+
+<style>
+.books{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.books{grid-template-columns:minmax(0,1fr)}}
+.books h3{font-size:18px;margin-bottom:6px}
+.books ul{list-style:none;margin:0;padding:0}
+.books li{padding:10px 0;border-bottom:1px solid var(--line)}
+.books li:last-child{border:0}
+.books a{font-weight:700;text-decoration:none}
+.books a:hover{text-decoration:underline}
+.books span{display:block;font-size:14px;color:var(--mute)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);font-size:13px}}
+</style>
+<section class="band" id="books">
+<div class="wrap">
+  <div class="sh"><h2 data-i="bH">Textbooks and further reading</h2><p data-i="bP">Course books, free open textbooks, interactive tools and deeper books about transformations and symmetry.</p></div>
+  <div class="books" id="bk"></div>
+</div>
+</section>
+
+<style>
+.foot{background:var(--band);color:var(--onband)}
+.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding:22px max(5vw,16px)}
+.foot p{margin:0}
+.foot a{color:#fff}
+</style>
+<footer class="foot">
+  <div class="orn" aria-hidden="true"></div>
+  <div class="wrap">
+    <p><b>Ornek Transformations Lab</b><br><span data-i="f1">Made by Sanzhar Nurlan · MYP Mathematics Year 5 · Term 2 summative (criteria C and D)</span></p>
+    <p><span data-i="f2">Topics: 2.1 movements of the plane, 2.2 homothety</span><br><a href="#lab" data-i="f3">Back to the lab ↑</a></p>
+  </div>
+</footer>
+
+<noscript><p style="padding:16px">This site explains translation, rotation, reflection and homothety on the coordinate plane. Turn on JavaScript to use the animated lab.</p></noscript>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// ================= language =================
+const EN={};document.querySelectorAll('[data-i]').forEach(e=>{if(!(e.dataset.i in EN))EN[e.dataset.i]=e.innerHTML});
+const D={
+en:{play:'▶ Play',pause:'❚❚ Pause',shTri:'Triangle',shQuad:'Quadrilateral',shFlag:'Flag',shCustom:'Custom',ln_x:'x-axis',ln_y:'y-axis',
+ thV:'Vertex',thPre:'Pre-image',thImg:'Image',thMove:'Distance moved',thDP:'Distance to P',thDL:'Distance to ℓ',centre:'centre',
+ iso:'Isometry',notIso:'Not an isometry',oK:'Orientation preserved',oR:'Orientation reversed',cong:'Congruent image',sim:'Similar image',noInv:'No invariant points',inv:'Invariant point: {c}',onL:'Points on ℓ are invariant',la:'Lengths ×{a}, area ×{b}',
+ accA:'Some coordinates are irrational, so they are rounded to 2 decimal places (0.01 of a grid unit). On a grid where 1 unit = 1 cm this is 0.1 mm, finer than a pencil line, so the drawing is accurate.',accE:'All image coordinates are exact, so no rounding is needed.',
+ copied:'Copied ✓',copyFail:'Select the text to copy',ok:'Correct ✓',no:'Not quite.',rlNo:'Not yet, look at the Apply line',showLab:'Show in lab',dl:['Identify','Strategy','Apply','Accuracy','Sense'],
+ ac:'anticlockwise',cw:'clockwise',rule:'Rule',
+ q:{trans:(A,v)=>`Translate A${A} by the vector v = ${v}.`,rot:(A,a)=>`Rotate A${A} by ${a}° about the origin.`,refl:(A,l)=>`Reflect A${A} in the line ${l}.`,dil:(A,k)=>`Apply the homothety H(O, ${k}) to A${A}.`,sol:(r,A,B)=>`Rule: ${r}, so A${A} → A′${B}.`},
+ st:{
+  trans:o=>[`Identify the translation vector <code>v = ${o.v}</code>: every point moves ${o.ax} unit${o.ax==='1'?'':'s'} ${o.ar?'right':'left'} and ${o.by} unit${o.by==='1'?'':'s'} ${o.bu?'up':'down'}.`,`Apply the rule <code>${o.rule}</code> to each vertex of ${o.figw} ${o.nm}:<br>${o.maps}`,`Plot ${o.primes} and join them in the same order to draw ${o.figw} ${o.nm2}.`,`Check: ${o.segs} = |v| = √(${o.a}² + ${o.b}²) ${o.eq} ${o.len} units, and these segments are parallel. A translation is an isometry, so ${o.nm2} ≅ ${o.nm} and the orientation is preserved.`],
+  rot:o=>[`Identify the centre of rotation <code>${o.c}</code>, the angle <code>θ = ${o.aa}°</code> and the direction (${o.dir?'anticlockwise':'clockwise'}).`,o.sp?`For a rotation of ${o.m}° about the origin the rule is <code>${o.rule}</code>:<br>${o.maps}`:`Use cos ${o.ang}° ${o.ceq} ${o.cos} and sin ${o.ang}° ${o.seq} ${o.sin}. For each vertex take its position relative to the centre (x − ${o.cx}, y − ${o.cy}), rotate it, then add the centre back:<br>${o.maps}`,`Plot the image points and join them to draw ${o.figw} ${o.nm2}.`,`Check: the distance to the centre is unchanged (${o.pairs}) and ∠${o.L0}P${o.L0}′ = ${o.aa}°. Rotation is an isometry, so ${o.nm2} ≅ ${o.nm} and the orientation is preserved.`],
+  refl:o=>[`Identify the line of reflection (mirror line) <code>ℓ: ${o.ln}</code>.`,`Apply the rule <code>${o.rule}</code>:<br>${o.maps}`,`Plot the image points and join them to draw ${o.figw} ${o.nm2}.`,`Check: ℓ is the perpendicular bisector of every segment ${o.L0}${o.L0}′, so each vertex and its image are the same distance from ℓ.${o.inv?` ${o.inv} vertex${o.inv>1?'es lie':' lies'} on ℓ and ${o.inv>1?'are':'is'} invariant.`:''} A reflection is an isometry, so ${o.nm2} ≅ ${o.nm}, but the orientation is reversed (${o.o1} → ${o.o2}).`],
+  dil:o=>[`Identify the centre of homothety <code>${o.c}</code> and the scale factor <code>k = ${o.k}</code>. Since |k| ${o.cmp}, the image is ${o.kind==='e'?'an enlargement':o.kind==='r'?'a reduction':'the same size'}${o.neg?'; k < 0, so the image lies on the opposite side of the centre':''}.`,`Apply the rule <code>${o.rule}</code>:<br>${o.maps}`,`Plot the image points and join them to draw ${o.figw} ${o.nm2}. Each image point lies on the ray from the centre through its pre-image${o.neg?' (extended backwards through the centre)':''}.`,`Check: ${o.L0}′${o.L1}′ = ${o.l2} and ${o.L0}${o.L1} = ${o.l1}, so ${o.L0}′${o.L1}′ = |k| · ${o.L0}${o.L1}. Area ${o.a1} → ${o.a2} = k² · ${o.a1} (k² = ${o.k2}). Angles are unchanged, so ${o.nm2} is similar to ${o.nm}.`]}},
+ru:{nLab:'Лаборатория',nL1:'Тема 2.1',nL2:'Тема 2.2',nReal:'Из жизни',nPr:'Практика',nGl:'Глоссарий',nBk:'Книги',
+ labH:'Лаборатория преобразований',labP:'Выберите преобразование и его параметры, затем нажмите «Пуск». Синие точки меняют фигуру, красные — само преобразование.',
+ tagPre:'Прообраз',tagImg:'Образ',hint:'Синие точки — фигура · Красные — преобразование',undo:'Отменить',redo:'Вернуть',again:'Применить ещё раз',reset:'Сброс',gd:'Построения',lb:'Подписи',
+ kbd:'Клавиши: 1–4 — преобразование · Пробел — пуск/пауза · ← → — прокрутка · Z — отменить · Y — вернуть',
+ s1:'1. Преобразование',s2:'2. Параметры',s3:'3. Фигура и вершины',trans:'Параллельный перенос',transS:'сдвиг на вектор',rot:'Поворот',rotS:'вокруг центра',refl:'Осевая симметрия',reflS:'отражение в прямой',dil:'Гомотетия',dilS:'увеличение и уменьшение',
+ trNote:'Совет: перетащите красную вершину, чтобы задать вектор.',angL:'Угол θ',angNote:'Положительный θ — против часовой стрелки, отрицательный — по часовой. Красную вершину можно вращать вокруг центра.',dilNote:'Перетаскивайте красную вершину вдоль золотого луча, чтобы менять k.',cenL:'Центр P (или перетащите золотую точку)',toO:'Начало O',addV:'+ Вершина',delV:'− Вершина',
+ workH:'Решение по шагам',copy:'Копировать объяснение',cnote:'Для критерия C письменное объяснение должно быть на английском: переключитесь на EN перед копированием.',wNoteL:'Обозначение',wRuleL:'Правило',wMxL:'Матричная запись',coordsT:'Координаты (таблица)',
+ l1H:'2.1 Движения плоскости',l1P:'Движение (изометрия) перемещает каждую точку фигуры, но сохраняет все расстояния и углы. Образ равен прообразу.',
+ cTp:'Каждая точка сдвигается на одно и то же расстояние в одном направлении — на вектор <b>v = (a, b)</b>.',cTe:'Пример: A(2, −1) при переносе на v = (−3, 4) переходит в A′(2 − 3, −1 + 4) = A′(−1, 3).',cTn:'Отрезки AA′, BB′, CC′ равны и параллельны. Ориентация сохраняется.',try:'Открыть в лаборатории',
+ cRp:'Каждая точка поворачивается на один и тот же угол θ вокруг центра P. Положительный θ — против часовой стрелки.',cRf:'Вокруг O: 90°: (x, y) → (−y, x)<br>180°: (x, y) → (−x, −y)<br>270° (−90°): (x, y) → (y, −x)',cRe:'Пример: A(3, 1) при повороте на 90° вокруг O переходит в A′(−1, 3). Проверка: OA = OA′ = √10.',cRn:'Общая формула: x′ = x cos θ − y sin θ, y′ = x sin θ + y cos θ. Неподвижная точка — только центр.',
+ cFh:'Осевая симметрия (отражение)',cFp:'Ось симметрии ℓ — серединный перпендикуляр к каждому отрезку AA′. Точки на ℓ остаются на месте.',cFf:'ось Ox: (x, y) → (x, −y) · ось Oy: (x, y) → (−x, y)<br>y = x: (x, y) → (y, x) · y = −x: (x, y) → (−y, −x)<br>x = k: (x, y) → (2k − x, y)',cFe:'Пример: A(4, 1) при симметрии относительно прямой x = 2 переходит в A′(2·2 − 4, 1) = A′(0, 1).',cFn:'Осевая симметрия — движение, но она меняет ориентацию: ABC по часовой стрелке → A′B′C′ против часовой.',
+ l2H:'2.2 Гомотетия: увеличение и уменьшение',l2P:'Гомотетия меняет размер, но не форму. Образ подобен прообразу, но не равен ему (кроме случая |k| = 1).',hDh:'Определение',hDp:'Гомотетия H(P, k) с центром P и коэффициентом k ≠ 0 переводит каждую точку A в точку A′ на прямой PA так, что <b>PA′ = k · PA</b> (как векторы).',hDf:'Центр O: (x, y) → (kx, ky)<br>Центр P(p, q): (x, y) → (p + k(x − p), q + k(y − q))',
+ hTh:'Что показывает коэффициент',hT0:'Коэффициент',hT1:'Результат',hR1:'увеличение',hR2:'уменьшение',hR3:'тождественное (без изменений)',hR4:'образ по другую сторону от P',hR5:'то же, что поворот на 180°',hTp:'Длины и периметры умножаются на |k|, площади — на k², углы не меняются.',
+ hWh:'Разобранный пример',hW1:'Треугольник A(1, 1), B(3, 1), C(1, 2); гомотетия H(O, 3).',hW3:'AB = 2, A′B′ = 6 = 3 · AB. Площадь: 1 → 9 = 3² · 1.',hW4:'Подобие: любое преобразование подобия — это гомотетия, за которой следует движение, поэтому подобные фигуры всегда можно так совместить.',
+ rH:'Преобразования в реальной жизни',rP:'Каждая задача решается по одной схеме: выделить элементы, выбрать стратегию, применить её, оценить точность и проверить, что ответ имеет смысл.',
+ pH:'Практика',pP:'Каждый раз новый случайный вопрос. Введите координаты образа точки.',check:'Проверить',qNew:'Новый вопрос',sc1:'верно',sc2:'отвечено',sc3:'серия',tip:'Совет: сначала отметьте точку на сетке лаборатории, затем примените правило. Поворот идёт против часовой стрелки, если угол не отрицательный.',
+ gH:'Глоссарий',gP:'Математические термины на английском, русском и казахском.',bH:'Учебники и дополнительная литература',bP:'Школьные учебники, бесплатные открытые учебники, интерактивные ресурсы и книги о преобразованиях и симметрии.',
+ f1:'Автор: Sanzhar Nurlan · MYP Mathematics, Year 5 · суммативная работа за 2 четверть (критерии C и D)',f2:'Темы: 2.1 движения плоскости, 2.2 гомотетия',f3:'Наверх, в лабораторию ↑',
+ play:'▶ Пуск',pause:'❚❚ Пауза',shTri:'Треугольник',shQuad:'Четырёхугольник',shFlag:'Флаг',shCustom:'Своя',ln_x:'ось Ox',ln_y:'ось Oy',
+ thV:'Вершина',thPre:'Прообраз',thImg:'Образ',thMove:'Длина сдвига',thDP:'Расстояние до P',thDL:'Расстояние до ℓ',centre:'центр',
+ iso:'Движение (изометрия)',notIso:'Не движение',oK:'Ориентация сохраняется',oR:'Ориентация меняется',cong:'Образ равен прообразу',sim:'Образ подобен прообразу',noInv:'Нет неподвижных точек',inv:'Неподвижная точка: {c}',onL:'Точки на ℓ неподвижны',la:'Длины ×{a}, площадь ×{b}',
+ accA:'Некоторые координаты иррациональны, поэтому они округлены до сотых (0,01 клетки). Если 1 клетка = 1 см, это 0,1 мм — тоньше линии карандаша, так что чертёж точный.',accE:'Все координаты образа точные, округление не нужно.',
+ copied:'Скопировано ✓',copyFail:'Выделите текст вручную',ok:'Верно ✓',no:'Не совсем.',rlNo:'Пока нет — посмотрите строку «Решение»',showLab:'Показать в лаборатории',dl:['Элементы','Стратегия','Решение','Точность','Смысл'],
+ ac:'против часовой',cw:'по часовой',rule:'Правило',
+ q:{trans:(A,v)=>`Выполните перенос точки A${A} на вектор v = ${v}.`,rot:(A,a)=>`Поверните точку A${A} на ${a}° вокруг начала координат.`,refl:(A,l)=>`Отразите точку A${A} относительно прямой ${l}.`,dil:(A,k)=>`Примените гомотетию H(O, ${k}) к точке A${A}.`,sol:(r,A,B)=>`Правило: ${r}, значит A${A} → A′${B}.`},
+ st:{
+  trans:o=>[`Определяем вектор переноса <code>v = ${o.v}</code>: каждая точка сдвигается на ${o.ax} ед. ${o.ar?'вправо':'влево'} и на ${o.by} ед. ${o.bu?'вверх':'вниз'}.`,`Применяем правило <code>${o.rule}</code> к каждой вершине фигуры ${o.nm}:<br>${o.maps}`,`Отмечаем точки ${o.primes} и соединяем их в том же порядке — получаем фигуру ${o.nm2}.`,`Проверка: ${o.segs} = |v| = √(${o.a}² + ${o.b}²) ${o.eq} ${o.len} ед., и эти отрезки параллельны. Параллельный перенос — движение, поэтому ${o.nm2} = ${o.nm}, ориентация сохраняется.`],
+  rot:o=>[`Определяем центр поворота <code>${o.c}</code>, угол <code>θ = ${o.aa}°</code> и направление (${o.dir?'против часовой стрелки':'по часовой стрелке'}).`,o.sp?`Для поворота на ${o.m}° вокруг начала координат правило такое: <code>${o.rule}</code>:<br>${o.maps}`:`Используем cos ${o.ang}° ${o.ceq} ${o.cos} и sin ${o.ang}° ${o.seq} ${o.sin}. Для каждой вершины берём её положение относительно центра (x − ${o.cx}, y − ${o.cy}), поворачиваем и прибавляем координаты центра:<br>${o.maps}`,`Отмечаем образы вершин и соединяем их — получаем фигуру ${o.nm2}.`,`Проверка: расстояние до центра не меняется (${o.pairs}), ∠${o.L0}P${o.L0}′ = ${o.aa}°. Поворот — движение, поэтому ${o.nm2} = ${o.nm}, ориентация сохраняется.`],
+  refl:o=>[`Определяем ось симметрии <code>ℓ: ${o.ln}</code>.`,`Применяем правило <code>${o.rule}</code>:<br>${o.maps}`,`Отмечаем образы вершин и соединяем их — получаем фигуру ${o.nm2}.`,`Проверка: ℓ — серединный перпендикуляр к каждому отрезку ${o.L0}${o.L0}′, поэтому вершина и её образ находятся на одном расстоянии от ℓ.${o.inv?` Вершин на оси: ${o.inv}, они неподвижны.`:''} Осевая симметрия — движение, поэтому ${o.nm2} = ${o.nm}, но ориентация меняется (${o.o1} → ${o.o2}).`],
+  dil:o=>[`Определяем центр гомотетии <code>${o.c}</code> и коэффициент <code>k = ${o.k}</code>. Так как |k| ${o.cmp}, получаем ${o.kind==='e'?'увеличение':o.kind==='r'?'уменьшение':'фигуру того же размера'}${o.neg?'; k < 0, поэтому образ лежит по другую сторону от центра':''}.`,`Применяем правило <code>${o.rule}</code>:<br>${o.maps}`,`Отмечаем образы вершин и соединяем их — получаем фигуру ${o.nm2}. Каждый образ лежит на луче из центра через свою вершину${o.neg?' (продолженном за центр)':''}.`,`Проверка: ${o.L0}′${o.L1}′ = ${o.l2}, ${o.L0}${o.L1} = ${o.l1}, значит ${o.L0}′${o.L1}′ = |k| · ${o.L0}${o.L1}. Площадь ${o.a1} → ${o.a2} = k² · ${o.a1} (k² = ${o.k2}). Углы не меняются, значит фигура ${o.nm2} подобна фигуре ${o.nm}.`]}},
+kz:{nLab:'Зертхана',nL1:'2.1 тақырып',nL2:'2.2 тақырып',nReal:'Өмірде',nPr:'Жаттығу',nGl:'Глоссарий',nBk:'Кітаптар',
+ labH:'Түрлендірулер зертханасы',labP:'Түрлендіруді және оның параметрлерін таңдап, «Ойнату» батырмасын басыңыз. Көк нүктелер фигураны, қызыл нүктелер түрлендірудің өзін өзгертеді.',
+ tagPre:'Бастапқы фигура',tagImg:'Бейне',hint:'Көк нүктелер — фигура · Қызыл — түрлендіру',undo:'Болдырмау',redo:'Қайтару',again:'Тағы қолдану',reset:'Бастапқы күй',gd:'Салу сызықтары',lb:'Белгілер',
+ kbd:'Пернелер: 1–4 — түрлендіру · Бос орын — ойнату/кідірту · ← → — айналдыру · Z — болдырмау · Y — қайтару',
+ s1:'1. Түрлендіру',s2:'2. Параметрлер',s3:'3. Фигура және төбелер',trans:'Параллель көшіру',transS:'векторға жылжыту',rot:'Бұру',rotS:'центрді айнала',refl:'Осьтік симметрия',reflS:'түзуге қатысты',dil:'Гомотетия',dilS:'үлкейту және кішірейту',
+ trNote:'Кеңес: векторды беру үшін қызыл төбені сүйреңіз.',angL:'Бұрыш θ',angNote:'Оң θ — сағат тіліне қарсы, теріс θ — сағат тілімен. Қызыл төбені центрді айнала бұруға болады.',dilNote:'k-ны өзгерту үшін қызыл төбені алтын сәуле бойымен сүйреңіз.',cenL:'P центрі (немесе алтын нүктені сүйреңіз)',toO:'Бас нүкте O',addV:'+ Төбе',delV:'− Төбе',
+ workH:'Қадамдық шешім',copy:'Түсіндірмені көшіру',cnote:'C критерийі үшін жазбаша түсіндірме ағылшынша болуы керек: көшірмес бұрын EN тіліне ауысыңыз.',wNoteL:'Белгілеу',wRuleL:'Ереже',wMxL:'Матрицалық түрі',coordsT:'Координаталар (кесте)',
+ l1H:'2.1 Жазықтықтағы қозғалыстар',l1P:'Қозғалыс (изометрия) фигураның әр нүктесін жылжытады, бірақ барлық қашықтықтар мен бұрыштарды сақтайды. Бейне бастапқы фигураға тең.',
+ cTp:'Әр нүкте бірдей қашықтыққа бір бағытта жылжиды — <b>v = (a, b)</b> векторына.',cTe:'Мысал: A(2, −1) нүктесін v = (−3, 4) векторына көшірсек, A′(2 − 3, −1 + 4) = A′(−1, 3) шығады.',cTn:'AA′, BB′, CC′ кесінділері тең және параллель. Бағдар сақталады.',try:'Зертханада ашу',
+ cRp:'Әр нүкте P центрін айнала бірдей θ бұрышына бұрылады. Оң θ — сағат тіліне қарсы.',cRf:'O нүктесін айнала: 90°: (x, y) → (−y, x)<br>180°: (x, y) → (−x, −y)<br>270° (−90°): (x, y) → (y, −x)',cRe:'Мысал: A(3, 1) нүктесін O-ны айнала 90°-қа бұрсақ, A′(−1, 3) шығады. Тексеру: OA = OA′ = √10.',cRn:'Жалпы формула: x′ = x cos θ − y sin θ, y′ = x sin θ + y cos θ. Тек центр ғана қозғалмайды.',
+ cFh:'Осьтік симметрия (шағылысу)',cFp:'ℓ симметрия осі — әр AA′ кесіндісінің орта перпендикуляры. ℓ түзуіндегі нүктелер орнында қалады.',cFf:'Ox осі: (x, y) → (x, −y) · Oy осі: (x, y) → (−x, y)<br>y = x: (x, y) → (y, x) · y = −x: (x, y) → (−y, −x)<br>x = k: (x, y) → (2k − x, y)',cFe:'Мысал: A(4, 1) нүктесін x = 2 түзуіне қатысты шағылыстырсақ, A′(2·2 − 4, 1) = A′(0, 1) шығады.',cFn:'Осьтік симметрия — қозғалыс, бірақ ол бағдарды өзгертеді: сағат тілімен ABC → сағат тіліне қарсы A′B′C′.',
+ l2H:'2.2 Гомотетия: үлкейту және кішірейту',l2P:'Гомотетия өлшемді өзгертеді, бірақ пішінді өзгертпейді. Бейне бастапқы фигураға ұқсас, бірақ тең емес (|k| = 1 жағдайынан басқа).',hDh:'Анықтама',hDp:'Центрі P, коэффициенті k ≠ 0 болатын H(P, k) гомотетиясы әр A нүктесін PA түзуіндегі A′ нүктесіне <b>PA′ = k · PA</b> (векторлар ретінде) болатындай етіп көшіреді.',hDf:'Центр O: (x, y) → (kx, ky)<br>Центр P(p, q): (x, y) → (p + k(x − p), q + k(y − q))',
+ hTh:'Коэффициент нені көрсетеді',hT0:'Коэффициент',hT1:'Нәтиже',hR1:'үлкейту',hR2:'кішірейту',hR3:'тепе-тең түрлендіру (өзгеріссіз)',hR4:'бейне P-ның арғы жағында',hR5:'180°-қа бұрумен бірдей',hTp:'Ұзындықтар мен периметрлер |k|-ға, аудандар k²-қа көбейеді, бұрыштар өзгермейді.',
+ hWh:'Шығарылған мысал',hW1:'A(1, 1), B(3, 1), C(1, 2) үшбұрышы; H(O, 3) гомотетиясы.',hW3:'AB = 2, A′B′ = 6 = 3 · AB. Аудан: 1 → 9 = 3² · 1.',hW4:'Ұқсастық: кез келген ұқсастық түрлендіруі — гомотетия мен одан кейінгі қозғалыс, сондықтан ұқсас фигураларды әрқашан осылай беттестіруге болады.',
+ rH:'Түрлендірулер өмірде',rP:'Әр есеп бір жүйемен шығарылады: элементтерді анықтау, стратегия таңдау, оны қолдану, дәлдікті бағалау және жауаптың мағынасын тексеру.',
+ pH:'Жаттығу',pP:'Әр жолы жаңа кездейсоқ сұрақ. Нүкте бейнесінің координаталарын енгізіңіз.',check:'Тексеру',qNew:'Жаңа сұрақ',sc1:'дұрыс',sc2:'жауап',sc3:'қатарынан',tip:'Кеңес: алдымен нүктені зертхана торына белгілеп, содан кейін ережені қолданыңыз. Бұрыш теріс болмаса, бұру сағат тіліне қарсы жүреді.',
+ gH:'Глоссарий',gP:'Математикалық терминдер ағылшын, орыс және қазақ тілдерінде.',bH:'Оқулықтар және қосымша әдебиет',bP:'Мектеп оқулықтары, тегін ашық оқулықтар, интерактивті ресурстар және түрлендірулер мен симметрия туралы кітаптар.',
+ f1:'Авторы: Sanzhar Nurlan · MYP Mathematics, Year 5 · 2-тоқсанның суммативтік жұмысы (C және D критерийлері)',f2:'Тақырыптар: 2.1 жазықтықтағы қозғалыстар, 2.2 гомотетия',f3:'Зертханаға оралу ↑',
+ play:'▶ Ойнату',pause:'❚❚ Кідірту',shTri:'Үшбұрыш',shQuad:'Төртбұрыш',shFlag:'Жалауша',shCustom:'Өзім',ln_x:'Ox осі',ln_y:'Oy осі',
+ thV:'Төбе',thPre:'Бастапқы',thImg:'Бейне',thMove:'Жылжу қашықтығы',thDP:'P-ға дейін',thDL:'ℓ-ге дейін',centre:'центр',
+ iso:'Қозғалыс (изометрия)',notIso:'Қозғалыс емес',oK:'Бағдар сақталады',oR:'Бағдар өзгереді',cong:'Бейне тең',sim:'Бейне ұқсас',noInv:'Қозғалмайтын нүкте жоқ',inv:'Қозғалмайтын нүкте: {c}',onL:'ℓ-дегі нүктелер қозғалмайды',la:'Ұзындық ×{a}, аудан ×{b}',
+ accA:'Кейбір координаталар иррационал, сондықтан жүздікке дейін дөңгелектенді (0,01 тор бірлігі). 1 бірлік = 1 см болса, бұл 0,1 мм — қарындаш сызығынан жіңішке, сондықтан сызба дәл.',accE:'Бейненің барлық координаталары дәл, дөңгелектеу қажет емес.',
+ copied:'Көшірілді ✓',copyFail:'Мәтінді қолмен белгілеңіз',ok:'Дұрыс ✓',no:'Дұрыс емес.',rlNo:'Әзірге емес — «Шешу» жолын қараңыз',showLab:'Зертханада көрсету',dl:['Элементтер','Стратегия','Шешу','Дәлдік','Мағына'],
+ ac:'сағат тіліне қарсы',cw:'сағат тілімен',rule:'Ереже',
+ q:{trans:(A,v)=>`A${A} нүктесін v = ${v} векторына көшіріңіз.`,rot:(A,a)=>`A${A} нүктесін координаталар басын айнала ${a}°-қа бұрыңыз.`,refl:(A,l)=>`A${A} нүктесін ${l} түзуіне қатысты шағылыстырыңыз.`,dil:(A,k)=>`A${A} нүктесіне H(O, ${k}) гомотетиясын қолданыңыз.`,sol:(r,A,B)=>`Ереже: ${r}, демек A${A} → A′${B}.`},
+ st:{
+  trans:o=>[`Көшіру векторын анықтаймыз: <code>v = ${o.v}</code>. Әр нүкте ${o.ar?'оңға':'солға'} ${o.ax} бірлікке және ${o.bu?'жоғары':'төмен'} ${o.by} бірлікке жылжиды.`,`<code>${o.rule}</code> ережесін ${o.nm} фигурасының әр төбесіне қолданамыз:<br>${o.maps}`,`${o.primes} нүктелерін белгілеп, сол ретпен қосамыз — ${o.nm2} фигурасы шығады.`,`Тексеру: ${o.segs} = |v| = √(${o.a}² + ${o.b}²) ${o.eq} ${o.len} бірлік, бұл кесінділер параллель. Параллель көшіру — қозғалыс, сондықтан ${o.nm2} ≅ ${o.nm}, бағдар сақталады.`],
+  rot:o=>[`Бұру центрін <code>${o.c}</code>, бұрышын <code>θ = ${o.aa}°</code> және бағытын (${o.dir?'сағат тіліне қарсы':'сағат тілімен'}) анықтаймыз.`,o.sp?`Координаталар басын айнала ${o.m}°-қа бұру ережесі: <code>${o.rule}</code>:<br>${o.maps}`:`cos ${o.ang}° ${o.ceq} ${o.cos} және sin ${o.ang}° ${o.seq} ${o.sin} мәндерін қолданамыз. Әр төбенің центрге қатысты орнын (x − ${o.cx}, y − ${o.cy}) табамыз, бұрамыз, содан кейін центрдің координаталарын қосамыз:<br>${o.maps}`,`Бейне нүктелерін белгілеп, қосамыз — ${o.nm2} фигурасы шығады.`,`Тексеру: центрге дейінгі қашықтық өзгермейді (${o.pairs}), ∠${o.L0}P${o.L0}′ = ${o.aa}°. Бұру — қозғалыс, сондықтан ${o.nm2} ≅ ${o.nm}, бағдар сақталады.`],
+  refl:o=>[`Симметрия осін анықтаймыз: <code>ℓ: ${o.ln}</code>.`,`<code>${o.rule}</code> ережесін қолданамыз:<br>${o.maps}`,`Бейне нүктелерін белгілеп, қосамыз — ${o.nm2} фигурасы шығады.`,`Тексеру: ℓ — әр ${o.L0}${o.L0}′ кесіндісінің орта перпендикуляры, сондықтан төбе мен оның бейнесі ℓ-ден бірдей қашықтықта жатады.${o.inv?` Осьте ${o.inv} төбе жатыр, олар қозғалмайды.`:''} Осьтік симметрия — қозғалыс, сондықтан ${o.nm2} ≅ ${o.nm}, бірақ бағдар өзгереді (${o.o1} → ${o.o2}).`],
+  dil:o=>[`Гомотетия центрін <code>${o.c}</code> және коэффициентін <code>k = ${o.k}</code> анықтаймыз. |k| ${o.cmp} болғандықтан, ${o.kind==='e'?'фигура үлкейеді':o.kind==='r'?'фигура кішірейеді':'өлшемі өзгермейді'}${o.neg?'; k < 0, сондықтан бейне центрдің арғы жағында жатады':''}.`,`<code>${o.rule}</code> ережесін қолданамыз:<br>${o.maps}`,`Бейне нүктелерін белгілеп, қосамыз — ${o.nm2} фигурасы шығады. Әр бейне нүкте центрден өз төбесі арқылы өтетін сәуледе жатады${o.neg?' (центрден әрі созылған)':''}.`,`Тексеру: ${o.L0}′${o.L1}′ = ${o.l2}, ${o.L0}${o.L1} = ${o.l1}, демек ${o.L0}′${o.L1}′ = |k| · ${o.L0}${o.L1}. Аудан ${o.a1} → ${o.a2} = k² · ${o.a1} (k² = ${o.k2}). Бұрыштар өзгермейді, сондықтан ${o.nm2} мен ${o.nm} ұқсас.`]}}};
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let lang=window.DEF_LANG||'en';{const s=store.get('ornek-lang');if(window.DEF_LANG==='en'&&s&&D[s])lang=s}
+const T=k=>{const d=D[lang];if(d&&d[k]!==undefined)return d[k];if(D.en[k]!==undefined)return D.en[k];return EN[k]??k};
+const Tf=(k,o)=>T(k).replace(/\{(\w+)\}/g,(m,x)=>o[x]);
+const L3=o=>o[lang]??o.en;
+
+// ================= maths =================
+const SHAPES={tri:[[1,1],[4,1],[1,3]],quad:[[1,1],[4,1],[4,2],[2,4]],flag:[[1,1],[2,1],[2,3],[4,4],[2,5],[1,5]]};
+const DEF={shape:'tri',pts:SHAPES.tri.map(p=>[...p]),type:'trans',a:5,b:-3,ang:90,line:'yx',lk:2,k:2,cx:0,cy:0,gd:true,lb:true,zoom:11};
+let st=JSON.parse(JSON.stringify(DEF)),t=1,hist=[],fut=[],raf=0,playing=false,speed=1;
+try{const s=JSON.parse(store.get('ornek-state')||'null');if(s&&Array.isArray(s.pts)&&s.pts.length>=3&&s.pts.length<=9&&['trans','rot','refl','dil'].includes(s.type))st=Object.assign(JSON.parse(JSON.stringify(DEF)),s)}catch(e){}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const r2=n=>{let v=Math.round(n*100)/100;return Object.is(v,-0)?0:v};
+const f=n=>String(r2(n)).replace('-','−');
+const exact=n=>Math.abs(n*100-Math.round(n*100))<1e-6;
+const P=(x,y)=>`(${f(x)}, ${f(y)})`;
+const sg=v=>v<0?` − ${f(-v)}`:` + ${f(v)}`;
+const fk=k=>{for(const d of [2,3,4]){const n=Math.round(k*d);if(Math.abs(k*d-n)<1e-9&&Math.abs(n)%d!==0)return (n<0?'−':'')+Math.abs(n)+'/'+d}return f(k)};
+const L='ABCDEFGHI',rad=a=>a*Math.PI/180,clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function lineOf(s){const k=s.lk;return {x:[[0,0],[1,0]],y:[[0,0],[0,1]],yx:[[0,0],[1,1]],ynx:[[0,0],[1,-1]],xk:[[k,0],[0,1]],yk:[[0,k],[1,0]]}[s.line]}
+function foot(p,s){const [[px,py],[dx,dy]]=lineOf(s);const l=dx*dx+dy*dy,u=((p[0]-px)*dx+(p[1]-py)*dy)/l;return [px+u*dx,py+u*dy]}
+function map(p,s,tt){const [x,y]=p;
+  if(s.type==='trans')return [x+s.a*tt,y+s.b*tt];
+  if(s.type==='rot'){const a=rad(s.ang*tt),c=Math.cos(a),n=Math.sin(a),dx=x-s.cx,dy=y-s.cy;return [s.cx+dx*c-dy*n,s.cy+dx*n+dy*c]}
+  if(s.type==='refl'){const F=foot(p,s),m=1-2*tt;return [F[0]+(x-F[0])*m,F[1]+(y-F[1])*m]}
+  const kk=1+(s.k-1)*tt;return [s.cx+kk*(x-s.cx),s.cy+kk*(y-s.cy)]}
+const area=ps=>{let a=0;ps.forEach((p,i)=>{const q=ps[(i+1)%ps.length];a+=p[0]*q[1]-q[0]*p[1]});return a/2};
+const dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+const lineName=s=>s.line==='xk'?`x = ${f(s.lk)}`:s.line==='yk'?`y = ${f(s.lk)}`:s.line==='x'?T('ln_x'):s.line==='y'?T('ln_y'):s.line==='yx'?'y = x':'y = −x';
+
+// ================= plane =================
+const svg=$('plane'),fig=$('fig');let G={};
+function draw(){
+  const W=fig.clientWidth,H=fig.clientHeight;if(!W||!H)return;
+  const u=Math.max(9,Math.min(W,H)/(2*st.zoom)),ox=W/2,oy=H/2;G={u,ox,oy,W,H};
+  const X=x=>ox+x*u,Y=y=>oy-y*u,nx=Math.floor(ox/u),ny=Math.floor(oy/u);
+  const step=u<16?5:u<28?2:1;let o=`<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10Z" fill="var(--gold)"/></marker></defs>`;
+  for(let i=-nx;i<=nx;i++)o+=`<line x1="${X(i)}" y1="0" x2="${X(i)}" y2="${H}" stroke="var(--line)" stroke-width="${i%5?1:1.6}"/>`;
+  for(let j=-ny;j<=ny;j++)o+=`<line x1="0" y1="${Y(j)}" x2="${W}" y2="${Y(j)}" stroke="var(--line)" stroke-width="${j%5?1:1.6}"/>`;
+  o+=`<line x1="0" y1="${oy}" x2="${W}" y2="${oy}" stroke="var(--ink)" stroke-width="1.5"/><line x1="${ox}" y1="0" x2="${ox}" y2="${H}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  o+=`<text x="${W-58}" y="${oy-8}" font-size="14" font-style="italic" fill="var(--ink)">x</text><text x="${ox+10}" y="54" font-size="14" font-style="italic" fill="var(--ink)">y</text>`;
+  for(let i=-nx;i<=nx;i++)if(i&&i%step===0)o+=`<text x="${X(i)}" y="${oy+16}" font-size="13" fill="var(--mute)" text-anchor="middle">${f(i)}</text>`;
+  for(let j=-ny;j<=ny;j++)if(j&&j%step===0)o+=`<text x="${ox-6}" y="${Y(j)+4}" font-size="13" fill="var(--mute)" text-anchor="end">${f(j)}</text>`;
+  o+=`<text x="${ox-6}" y="${oy+16}" font-size="13" fill="var(--mute)" text-anchor="end">O</text>`;
+  const s=st,pre=s.pts,cur=pre.map(p=>map(p,s,t)),fin=pre.map(p=>map(p,s,1));
+  const poly=(ps,c,fl,ex)=>`<polygon points="${ps.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="${fl}" stroke="${c}" stroke-width="2.5" stroke-linejoin="round" ${ex||''}/>`;
+  if(s.type==='refl'){const [[px,py],[dx,dy]]=lineOf(s),R=80;o+=`<line x1="${X(px-dx*R)}" y1="${Y(py-dy*R)}" x2="${X(px+dx*R)}" y2="${Y(py+dy*R)}" stroke="var(--gold)" stroke-width="3" stroke-dasharray="10 6"/>`}
+  if(s.gd){pre.forEach((p,i)=>{const c=cur[i];
+    if(s.type==='trans'&&dist(p,c)>.05)o+=`<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(c[0])}" y2="${Y(c[1])}" stroke="var(--gold)" stroke-width="2" marker-end="url(#ah)"/>`;
+    if(s.type==='rot'){const rr=dist(p,[s.cx,s.cy]);if(rr>.05){const a0=Math.atan2(p[1]-s.cy,p[0]-s.cx),sw=rad(s.ang*t),N=Math.max(6,Math.ceil(Math.abs(s.ang*t)/4));let pts=[];for(let k=0;k<=N;k++){const a=a0+sw*k/N;pts.push(X(s.cx+rr*Math.cos(a))+','+Y(s.cy+rr*Math.sin(a)))}
+      o+=`<line x1="${X(s.cx)}" y1="${Y(s.cy)}" x2="${X(p[0])}" y2="${Y(p[1])}" stroke="var(--sky)" stroke-width="1.2" stroke-dasharray="4 4"/><line x1="${X(s.cx)}" y1="${Y(s.cy)}" x2="${X(c[0])}" y2="${Y(c[1])}" stroke="var(--red)" stroke-width="1.2" stroke-dasharray="4 4"/>`;
+      if(Math.abs(sw)>.01)o+=`<polyline points="${pts.join(' ')}" fill="none" stroke="var(--gold)" stroke-width="2" marker-end="url(#ah)"/>`}}
+    if(s.type==='refl'){const F=foot(p,s);o+=`<line x1="${X(p[0])}" y1="${Y(p[1])}" x2="${X(fin[i][0])}" y2="${Y(fin[i][1])}" stroke="var(--gold)" stroke-width="1.6" stroke-dasharray="5 4"/><circle cx="${X(F[0])}" cy="${Y(F[1])}" r="3.5" fill="var(--gold)"/>`}
+    if(s.type==='dil'){const d=[p[0]-s.cx,p[1]-s.cy],a0=-3.3,a1=3.3;
+      if(Math.hypot(...d)>.05)o+=`<line x1="${X(s.cx+d[0]*a0)}" y1="${Y(s.cy+d[1]*a0)}" x2="${X(s.cx+d[0]*a1)}" y2="${Y(s.cy+d[1]*a1)}" stroke="var(--gold)" stroke-width="1.3" stroke-dasharray="5 4" opacity=".8"/>`}
+  })}
+  o+=poly(pre,'var(--sky)','var(--skyf)');
+  if(t<1)o+=poly(fin,'var(--red)','none','stroke-dasharray="6 6" opacity=".55"');
+  o+=poly(cur,'var(--red)','var(--redf)');
+  if(s.type==='rot'||s.type==='dil')o+=`<g data-c="1" style="cursor:grab"><circle cx="${X(s.cx)}" cy="${Y(s.cy)}" r="16" fill="transparent"/><path d="M${X(s.cx)} ${Y(s.cy)-9}l9 9-9 9-9-9Z" fill="var(--gold)" stroke="var(--bg)" stroke-width="2"/></g>${s.lb?`<text x="${X(s.cx)+11}" y="${Y(s.cy)+22}" font-size="14" font-weight="700" fill="var(--gold)">P${P(s.cx,s.cy)}</text>`:''}`;
+  const showL=s.lb&&pre.length<=6,idrag=s.type!=='refl'||s.line==='xk'||s.line==='yk';
+  cur.forEach((p,i)=>{o+=`<g ${idrag?`data-iv="${i}" style="cursor:grab"`:''}><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="15" fill="transparent"/><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="${idrag?5.5:4}" fill="var(--red)" stroke="var(--bg)" stroke-width="1.5"/></g>`;if(showL)o+=`<text x="${X(p[0])+9}" y="${Y(p[1])-9}" font-size="15" font-weight="700" fill="var(--red)">${L[i]}′</text>`});
+  pre.forEach((p,i)=>{o+=`<g data-v="${i}" style="cursor:grab"><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="16" fill="transparent"/><circle cx="${X(p[0])}" cy="${Y(p[1])}" r="6.5" fill="var(--sky)" stroke="var(--bg)" stroke-width="2"/></g>`;if(showL)o+=`<text x="${X(p[0])-10}" y="${Y(p[1])+20}" font-size="15" font-weight="700" fill="var(--sky)" text-anchor="end">${L[i]}</text>`});
+  svg.innerHTML=o;
+  $('scrub').value=Math.round(t*1000);$('pct').textContent=Math.round(t*100)+'%';
+}
+const ro=new ResizeObserver(draw);ro.observe(fig);
+
+// ================= dragging =================
+let drag=null;
+const toXY=e=>{const r=svg.getBoundingClientRect(),{u,ox,oy}=G;return [(e.clientX-r.left-ox)/u,(oy-(e.clientY-r.top))/u]};
+const limX=()=>Math.floor(G.W/2/G.u)-1,limY=()=>Math.floor(G.H/2/G.u)-1;
+svg.addEventListener('pointerdown',e=>{const g=e.target.closest('[data-v],[data-c],[data-iv]');if(!g)return;e.preventDefault();stop();t=1;push();
+  drag=g.dataset.v!==undefined?{v:+g.dataset.v}:g.dataset.iv!==undefined?{iv:+g.dataset.iv}:{c:1};svg.setPointerCapture(e.pointerId);$('hint').hidden=true});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const [mx,my]=toXY(e),x=clamp(Math.round(mx),-limX(),limX()),y=clamp(Math.round(my),-limY(),limY()),s=st;
+  if(drag.c){if(s.cx===x&&s.cy===y)return;s.cx=x;s.cy=y}
+  else if(drag.v!==undefined){const p=s.pts[drag.v];if(p[0]===x&&p[1]===y)return;p[0]=x;p[1]=y;s.shape='custom'}
+  else{const A=s.pts[drag.iv];
+    if(s.type==='trans'){s.a=clamp(x-A[0],-10,10);s.b=clamp(y-A[1],-10,10)}
+    else if(s.type==='rot'){const d=Math.atan2(my-s.cy,mx-s.cx)-Math.atan2(A[1]-s.cy,A[0]-s.cx);let g=Math.round(d*180/Math.PI/5)*5;g=((g+540)%360)-180;if(g===-180)g=180;s.ang=g}
+    else if(s.type==='dil'){const d=[A[0]-s.cx,A[1]-s.cy],l=d[0]*d[0]+d[1]*d[1];if(l<1e-9)return;let k=Math.round(((mx-s.cx)*d[0]+(my-s.cy)*d[1])/l*4)/4;k=clamp(k,-3,3);if(k===0)k=0.25;s.k=k}
+    else if(s.line==='xk')s.lk=clamp(Math.round((A[0]+mx)/2),-9,9);else if(s.line==='yk')s.lk=clamp(Math.round((A[1]+my)/2),-9,9)}
+  syncUI();render()});
+const endDrag=()=>{if(!drag)return;const wasPre=drag.v!==undefined||drag.c;drag=null;if(wasPre)playFrom0();else save()};
+svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',endDrag);
+
+// ================= animation =================
+function stop(){cancelAnimationFrame(raf);playing=false;$('play').textContent=T('play')}
+function playFrom0(){t=0;play()}
+function play(){cancelAnimationFrame(raf);if(reduce){t=1;render();return}if(t>=1)t=0;playing=true;$('play').textContent=T('pause');
+  const d=1600/speed;let last=performance.now(),x=ease_inv(t);
+  const tick=n=>{x=Math.min(1,x+(n-last)/d);last=n;t=x<.5?2*x*x:1-(-2*x+2)**2/2;draw();if(x<1&&playing)raf=requestAnimationFrame(tick);else if(x>=1){t=1;stop();render()}};raf=requestAnimationFrame(tick)}
+function ease_inv(y){return y<.5?Math.sqrt(y/2):1-Math.sqrt((1-y)*2)/2}
+$('play').addEventListener('click',()=>{if(playing)stop();else play()});
+$('scrub').addEventListener('input',e=>{stop();t=+e.target.value/1000;draw()});
+document.querySelectorAll('[data-sp]').forEach(b=>b.addEventListener('click',()=>{speed=+b.dataset.sp;store.set('ornek-speed',speed);syncSpeed()}));
+function syncSpeed(){document.querySelectorAll('[data-sp]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.sp===speed))}
+{const sp=+store.get('ornek-speed');if([0.5,1,2].includes(sp))speed=sp}
+function push(){hist.push(JSON.stringify(st));if(hist.length>60)hist.shift();fut=[];syncHist()}
+function syncHist(){['undo','undo2'].forEach(i=>$(i).disabled=!hist.length);$('redo').disabled=!fut.length}
+function save(){store.set('ornek-state',JSON.stringify(st))}
+
+// ================= controls =================
+const ANGS=[90,180,270,-90,60,45],LINES=['x','y','yx','ynx','xk','yk'],KS=[2,3,1.5,0.5,1/3,-1,-2];
+function buildChips(){
+  $('shapes').innerHTML=[['tri','shTri'],['quad','shQuad'],['flag','shFlag']].map(([k,n])=>`<button class="chip" data-s="${k}">${T(n)}</button>`).join('');
+  $('angs').innerHTML=ANGS.map(a=>`<button class="chip" data-a="${a}">${f(a)}°</button>`).join('');
+  $('lines').innerHTML=LINES.map(k=>`<button class="chip" data-l="${k}">${k==='x'?T('ln_x'):k==='y'?T('ln_y'):{yx:'y = x',ynx:'y = −x',xk:'x = k',yk:'y = k'}[k]}</button>`).join('');
+  $('ks').innerHTML=KS.map(k=>`<button class="chip" data-k="${k}">${fk(k)}</button>`).join('');
+}
+function change(fn){push();fn();syncUI();playFrom0()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-s],[data-a],[data-l],[data-k],#types button');if(!b)return;
+  change(()=>{if(b.dataset.s){st.shape=b.dataset.s;st.pts=SHAPES[st.shape].map(p=>[...p])}else if(b.dataset.a)st.ang=+b.dataset.a;else if(b.dataset.l)st.line=b.dataset.l;else if(b.dataset.k)st.k=+b.dataset.k;else st.type=b.dataset.t})});
+$('toO').addEventListener('click',()=>change(()=>{st.cx=0;st.cy=0}));
+const KEYS={va:'a',vb:'b',ang:'ang',lk:'lk',hk:'k'},NUMS={va:'na',vb:'nb',ang:'nang',lk:'nlk',hk:'nhk'},LIM={va:[-10,10],vb:[-10,10],ang:[-360,360],lk:[-9,9],hk:[-3,3]};
+const setP=(id,v)=>{v=clamp(v,...LIM[id]);if(id==='hk'&&Math.abs(v)<1e-9)v=st.k>0?-0.25:0.25;st[KEYS[id]]=v};
+Object.keys(KEYS).forEach(id=>{const el=$(id);
+  el.addEventListener('pointerdown',push);el.addEventListener('keydown',e=>{if(e.key.startsWith('Arrow'))push()});
+  el.addEventListener('input',()=>{setP(id,+el.value);t=1;stop();syncUI();render()});el.addEventListener('change',playFrom0);
+  $(NUMS[id]).addEventListener('change',e=>{const v=parseFloat(String(e.target.value).replace(',','.'));if(!isFinite(v)){syncUI();return}change(()=>setP(id,v))})});
+document.querySelectorAll('.num[data-for] button').forEach(b=>b.addEventListener('click',()=>{const id=b.parentElement.dataset.for;change(()=>setP(id,st[KEYS[id]]+(+b.dataset.d)))}));
+['cx','cy'].forEach(k=>$(k).addEventListener('change',()=>{const v=Math.round(+$(k).value);change(()=>{st[k]=clamp(isFinite(v)?v:0,-9,9)})}));
+$('vlist').addEventListener('change',e=>{const i=+e.target.dataset.vi,c=+e.target.dataset.vc,v=Math.round(+e.target.value);if(!isFinite(v)){syncUI();return}change(()=>{st.pts[i][c]=clamp(v,-9,9);st.shape='custom'})});
+$('addV').addEventListener('click',()=>{if(st.pts.length>=9)return;change(()=>{const a=st.pts[st.pts.length-1],b=st.pts[0];st.pts.push([Math.round((a[0]+b[0])/2)-1,Math.round((a[1]+b[1])/2)+1]);st.shape='custom'})});
+$('delV').addEventListener('click',()=>{if(st.pts.length<=3)return;change(()=>{st.pts.pop();st.shape='custom'})});
+$('gd').addEventListener('change',e=>{st.gd=e.target.checked;render()});
+$('lb').addEventListener('change',e=>{st.lb=e.target.checked;render()});
+$('zin').addEventListener('click',()=>{st.zoom=clamp(st.zoom-2,5,21);render()});
+$('zout').addEventListener('click',()=>{st.zoom=clamp(st.zoom+2,5,21);render()});
+const again=()=>change(()=>{st.pts=st.pts.map(p=>map(p,st,1).map(r2));st.shape='custom'});
+const undo=()=>{const h=hist.pop();if(!h)return;fut.push(JSON.stringify(st));st=JSON.parse(h);syncUI();t=1;stop();render()};
+const redo=()=>{const h=fut.pop();if(!h)return;hist.push(JSON.stringify(st));st=JSON.parse(h);syncUI();t=1;stop();render()};
+const reset=()=>change(()=>{const keep={gd:st.gd,lb:st.lb};st=Object.assign(JSON.parse(JSON.stringify(DEF)),keep)});
+$('again').onclick=again;$('again2').onclick=again;$('undo').onclick=undo;$('undo2').onclick=undo;$('redo').onclick=redo;$('reset').onclick=reset;$('reset2').onclick=reset;
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea,select')||e.ctrlKey&&e.key!=='z'&&e.key!=='y'||e.altKey||e.metaKey&&e.key!=='z')return;
+  const k=e.key.toLowerCase();
+  if('1234'.includes(k)&&k.length===1){change(()=>{st.type=['trans','rot','refl','dil'][+k-1]})}
+  else if(k===' '&&!e.target.closest('button,a')){e.preventDefault();playing?stop():play()}
+  else if(k==='arrowleft'||k==='arrowright'){if(e.target.closest('button,a')&&!e.target.closest('#lab'))return;const r=$('lab').getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;e.preventDefault();stop();t=clamp(t+(k==='arrowright'?.1:-.1),0,1);draw()}
+  else if(k==='z'){e.preventDefault();undo()}else if(k==='y'){e.preventDefault();redo()}});
+
+function syncUI(){const s=st;
+  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s===s.shape));
+  document.querySelectorAll('#types button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===s.type));
+  document.querySelectorAll('[data-a]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a===s.ang));
+  document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===s.line));
+  document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',Math.abs(+b.dataset.k-s.k)<1e-9));
+  $('pTrans').hidden=s.type!=='trans';$('pRot').hidden=s.type!=='rot';$('pRefl').hidden=s.type!=='refl';$('pDil').hidden=s.type!=='dil';$('pCen').hidden=!(s.type==='rot'||s.type==='dil');
+  $('kRow').hidden=!(s.line==='xk'||s.line==='yk');
+  Object.keys(KEYS).forEach(id=>{$(id).value=s[KEYS[id]];const n=$(NUMS[id]);if(document.activeElement!==n)n.value=r2(s[KEYS[id]])});
+  $('cx').value=s.cx;$('cy').value=s.cy;$('gd').checked=s.gd;$('lb').checked=s.lb;
+  $('tagName').textContent=T(s.type);
+  $('vlist').innerHTML=s.pts.map((p,i)=>`<div class="vrow">${L[i]} <input type="number" step="1" aria-label="${L[i]} x" data-vi="${i}" data-vc="0" value="${r2(p[0])}"><input type="number" step="1" aria-label="${L[i]} y" data-vi="${i}" data-vc="1" value="${r2(p[1])}"></div>`).join('');
+  $('addV').disabled=s.pts.length>=9;$('delV').disabled=s.pts.length<=3;
+}
+
+// ================= explanation =================
+function explain(){const s=st,pre=s.pts,img=pre.map(p=>map(p,s,1)),n=pre.length,nm=pre.map((_,i)=>L[i]).join(''),nm2=pre.map((_,i)=>L[i]+'′').join('');
+  const figw=n===3?'triangle':n===4?'quadrilateral':'polygon',cs=[s.cx,s.cy],c=s.cx||s.cy?`P${P(s.cx,s.cy)}`:'O(0, 0)';
+  const m=((s.ang%360)+360)%360,approx=img.some(p=>!exact(p[0])||!exact(p[1])),ap=approx?'≈ ':'';
+  const ST=D[lang].st||D.en.st;let note,rule,mx=null,steps,head,rows,props;
+  const base={figw,nm,nm2,L0:L[0],L1:L[1],c};
+  if(s.type==='trans'){const len=Math.hypot(s.a,s.b);
+    note=`T<sub>v</sub>, v = (${f(s.a)}, ${f(s.b)})`;rule=`(x, y) → (x${sg(s.a)}, y${sg(s.b)})`;
+    mx=`<div class="mx mx1"><span>x′</span><span>y′</span></div> = <div class="mx mx1"><span>x</span><span>y</span></div> + <div class="mx mx1"><span>${f(s.a)}</span><span>${f(s.b)}</span></div>`;
+    steps=ST.trans({...base,v:`(${f(s.a)}, ${f(s.b)})`,ax:f(Math.abs(s.a)),by:f(Math.abs(s.b)),ar:s.a>=0,bu:s.b>=0,a:f(s.a),b:f(s.b),rule,primes:pre.map((_,i)=>L[i]+'′').join(', '),segs:pre.map((_,i)=>L[i]+L[i]+'′').join(' = '),eq:exact(len)?'=':'≈',len:f(len),
+      maps:pre.map((p,i)=>`<code>${L[i]}${P(...p)} → ${L[i]}′(${f(p[0])}${sg(s.a)}, ${f(p[1])}${sg(s.b)}) = ${L[i]}′${P(...img[i])}</code>`).join('<br>')});
+    head=[T('thV'),T('thPre'),T('thImg'),T('thMove')];rows=pre.map((p,i)=>[L[i],P(...p),P(...img[i]),(exact(len)?'':'≈ ')+f(len)]);
+    props=[[T('iso'),'y'],[T('oK'),'y'],[T('cong'),'y'],[T('noInv'),'']];
+  }else if(s.type==='rot'){const co=Math.cos(rad(s.ang)),sn=Math.sin(rad(s.ang)),origin=!s.cx&&!s.cy,sp=origin&&m%90===0;
+    const SP={0:['x','y'],90:['−y','x'],180:['−x','−y'],270:['y','−x']};
+    note=`R(${origin?'O':'P'}, ${f(s.ang)}°)`;
+    rule=sp?`(x, y) → (${SP[m][0]}, ${SP[m][1]})`:origin?'x′ = x cos θ − y sin θ, y′ = x sin θ + y cos θ':`x′ = ${f(s.cx)} + (x${sg(-s.cx)}) cos θ − (y${sg(-s.cy)}) sin θ, y′ = ${f(s.cy)} + (x${sg(-s.cx)}) sin θ + (y${sg(-s.cy)}) cos θ`;
+    if(origin)mx=`<div class="mx"><span>${f(co)}</span><span>${f(-sn)}</span><span>${f(sn)}</span><span>${f(co)}</span></div> <div class="mx mx1"><span>x</span><span>y</span></div>`;
+    steps=ST.rot({...base,aa:f(Math.abs(s.ang)),ang:f(s.ang),dir:s.ang>=0,sp,m,rule,cos:f(co),sin:f(sn),ceq:exact(co)?'=':'≈',seq:exact(sn)?'=':'≈',cx:f(s.cx),cy:f(s.cy),pairs:pre.map((_,i)=>`P${L[i]} = P${L[i]}′`).join(', '),
+      maps:sp?pre.map((p,i)=>`<code>${L[i]}${P(...p)} → ${L[i]}′${P(...img[i])}</code>`).join('<br>'):pre.map((p,i)=>{const dx=p[0]-s.cx,dy=p[1]-s.cy;return `<code>${L[i]}${P(...p)}: (${f(dx)}, ${f(dy)}) → (${f(dx*co-dy*sn)}, ${f(dx*sn+dy*co)}) ⇒ ${L[i]}′ ${ap}${P(...img[i])}</code>`}).join('<br>')});
+    head=[T('thV'),T('thPre'),T('thImg'),T('thDP')];rows=pre.map((p,i)=>[L[i],P(...p),ap+P(...img[i]),f(dist(p,cs))]);
+    props=[[T('iso'),'y'],[T('oK'),'y'],[T('cong'),'y'],[Tf('inv',{c}),'']];
+  }else if(s.type==='refl'){const ln=lineName(s),k=s.lk;
+    const RS={x:'(x, −y)',y:'(−x, y)',yx:'(y, x)',ynx:'(−y, −x)',xk:`(${f(2*k)} − x, y)`,yk:`(x, ${f(2*k)} − y)`};
+    note=`S<sub>ℓ</sub>, ℓ: ${ln}`;rule=`(x, y) → ${RS[s.line]}`;
+    const M={x:[1,0,0,-1],y:[-1,0,0,1],yx:[0,1,1,0],ynx:[0,-1,-1,0]}[s.line];
+    if(M)mx=`<div class="mx"><span>${f(M[0])}</span><span>${f(M[1])}</span><span>${f(M[2])}</span><span>${f(M[3])}</span></div> <div class="mx mx1"><span>x</span><span>y</span></div>`;
+    const sub=p=>s.line==='xk'?`(2·${f(k)} − ${f(p[0])}, ${f(p[1])}) = `:s.line==='yk'?`(${f(p[0])}, 2·${f(k)} − ${f(p[1])}) = `:'';
+    const ow=a=>a>0?T('ac'):T('cw');
+    steps=ST.refl({...base,ln,rule,inv:pre.filter(p=>dist(p,foot(p,s))<1e-9).length,o1:ow(area(pre)),o2:ow(area(img)),
+      maps:pre.map((p,i)=>`<code>${L[i]}${P(...p)} → ${L[i]}′${sub(p)}${P(...img[i])}</code>`).join('<br>')});
+    head=[T('thV'),T('thPre'),T('thImg'),T('thDL')];rows=pre.map((p,i)=>[L[i],P(...p),P(...img[i]),f(dist(p,foot(p,s)))]);
+    props=[[T('iso'),'y'],[T('oR'),'w'],[T('cong'),'y'],[T('onL'),'']];
+  }else{const k=s.k,ak=Math.abs(k),origin=!s.cx&&!s.cy;
+    note=`H(${origin?'O':'P'}, ${fk(k)})`;rule=origin?`(x, y) → (${fk(k)}x, ${fk(k)}y)`:`(x, y) → (${f(s.cx)} + ${fk(k)}(x${sg(-s.cx)}), ${f(s.cy)} + ${fk(k)}(y${sg(-s.cy)}))`;
+    if(origin)mx=`<div class="mx"><span>${fk(k)}</span><span>0</span><span>0</span><span>${fk(k)}</span></div> <div class="mx mx1"><span>x</span><span>y</span></div>`;
+    const a1=Math.abs(area(pre)),a2=Math.abs(area(img));
+    steps=ST.dil({...base,k:fk(k),cmp:ak>1?'> 1':ak<1?'< 1':'= 1',kind:ak>1?'e':ak<1?'r':'s',neg:k<0,rule,l1:f(dist(pre[0],pre[1])),l2:f(dist(img[0],img[1])),a1:f(a1),a2:f(a2),k2:f(k*k),
+      maps:pre.map((p,i)=>`<code>${L[i]}${P(...p)} → ${L[i]}′(${origin?`${fk(k)}·${f(p[0])}, ${fk(k)}·${f(p[1])}`:`${f(s.cx)} + ${fk(k)}(${f(p[0])}${sg(-s.cx)}), ${f(s.cy)} + ${fk(k)}(${f(p[1])}${sg(-s.cy)})`}) ${approx?'≈':'='} ${L[i]}′${P(...img[i])}</code>`).join('<br>')});
+    head=[T('thV'),T('thPre'),T('thImg'),'PA′ ÷ PA'];rows=pre.map((p,i)=>[L[i],P(...p),ap+P(...img[i]),dist(p,cs)<1e-9?T('centre'):f(dist(img[i],cs)/dist(p,cs))]);
+    props=[[ak===1?T('iso'):T('notIso'),ak===1?'y':'w'],[T('oK'),'y'],[T('sim'),'y'],[Tf('la',{a:f(ak),b:f(k*k)}),'']];
+  }
+  $('wNote').innerHTML=note;$('wRule').textContent=rule;$('wMxBox').hidden=!mx;$('wMx').innerHTML=mx||'';
+  $('wSteps').innerHTML=steps.map(x=>`<li>${x}</li>`).join('');
+  $('wHead').innerHTML='<tr>'+head.map(h=>`<th>${h}</th>`).join('')+'</tr>';
+  $('wBody').innerHTML=rows.map(r=>'<tr>'+r.map((c,i)=>`<td${i?' class="n"':''}>${c}</td>`).join('')+'</tr>').join('');
+  $('wProps').innerHTML=props.map(([p,c])=>`<span class="${c}">${p}</span>`).join('');$('wAcc').textContent=approx?T('accA'):T('accE');
+}
+$('copy').addEventListener('click',async()=>{const b=$('copy'),tx=`${T(st.type)}: ${$('wNote').textContent}\n${T('rule')}: ${$('wRule').textContent}\n`+[...$('wSteps').children].map((li,i)=>`${i+1}. ${li.innerText}`).join('\n')+`\n${$('wAcc').textContent}`;try{await navigator.clipboard.writeText(tx);b.textContent=T('copied')}catch(e){b.textContent=T('copyFail')}setTimeout(()=>b.textContent=T('copy'),1800)});
+let saveT=0;function render(){draw();explain();clearTimeout(saveT);saveT=setTimeout(save,300)}
+
+// ================= presets =================
+const PRE={trans:{type:'trans',a:-3,b:4,pts:[[2,-1],[5,-1],[3,2]]},rot:{type:'rot',ang:90,cx:0,cy:0,pts:[[3,1],[6,1],[3,3]]},refl:{type:'refl',line:'xk',lk:2,pts:[[4,1],[7,1],[5,4]]},dil:{type:'dil',k:3,cx:0,cy:0,pts:[[1,1],[3,1],[1,2]]}};
+function load(o){push();Object.assign(st,JSON.parse(JSON.stringify(o)));st.shape='custom';st.zoom=Math.max(st.zoom,11);syncUI();$('lab').scrollIntoView();setTimeout(playFrom0,450)}
+document.querySelectorAll('[data-load]').forEach(b=>b.addEventListener('click',()=>load(PRE[b.dataset.load])));
+
+// ================= real life =================
+const RL=[
+ {tag:'refl',ill:`<svg class="ill" viewBox="0 0 300 150" aria-hidden="true"><path d="M150 135C150 70 105 40 82 62C66 78 82 100 100 90M150 135C150 70 195 40 218 62C234 78 218 100 200 90" fill="none" stroke="var(--red)" stroke-width="7" stroke-linecap="round"/><path d="M150 10V145" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="7 5"/></svg>`,ans:-5,tol:0,load:{type:'refl',line:'y',pts:[[0,1],[2,1],[4,2],[5,5],[3,6],[2,4],[3,3],[1,3],[0,5]],lb:false},
+  en:{h:'Completing a felt ornament',q:'A designer has drawn the right half of a “қошқар мүйіз” (ram’s horn) motif for a felt rug. The motif must be symmetric about the line x = 0. Where does the horn tip T(5, 5) go?',ask:'x-coordinate of T′',d:['pre-image: the right half of the motif; mirror line ℓ: x = 0 (the y-axis); grid 1 unit = 5 cm.','reflection in the y-axis, rule (x, y) → (−x, y).','T(5, 5) → T′(−5, 5); every point of the half-motif is reflected the same way.','grid points are integers, so the image is exact; on the rug 1 unit = 5 cm, so T′ is 25 cm left of the axis.','the finished motif is 50 cm wide and symmetric, as traditional ornaments are.']},
+  ru:{h:'Достраиваем орнамент на сырмаке',q:'Мастер нарисовал правую половину орнамента «қошқар мүйіз» (бараний рог) для войлочного ковра. Орнамент должен быть симметричен относительно прямой x = 0. Куда перейдёт кончик рога T(5, 5)?',ask:'координата x точки T′',d:['прообраз — правая половина орнамента; ось ℓ: x = 0 (ось Oy); 1 клетка = 5 см.','осевая симметрия относительно оси Oy, правило (x, y) → (−x, y).','T(5, 5) → T′(−5, 5); каждая точка половины орнамента отражается так же.','координаты целые, поэтому образ точный; на ковре 1 клетка = 5 см, значит T′ на 25 см левее оси.','готовый орнамент шириной 50 см симметричен, как и положено традиционному узору.']},
+  kz:{h:'Сырмақ ою-өрнегін толықтыру',q:'Шебер киіз кілемге арналған «қошқар мүйіз» өрнегінің оң жартысын салды. Өрнек x = 0 түзуіне қатысты симметриялы болуы керек. Мүйіздің ұшы T(5, 5) қайда көшеді?',ask:'T′ нүктесінің x координатасы',d:['бастапқы фигура — өрнектің оң жартысы; ℓ осі: x = 0 (Oy осі); 1 бірлік = 5 см.','Oy осіне қатысты осьтік симметрия, ереже (x, y) → (−x, y).','T(5, 5) → T′(−5, 5); өрнектің әр нүктесі осылай шағылысады.','координаталар бүтін, сондықтан бейне дәл; кілемде 1 бірлік = 5 см, демек T′ осьтен 25 см солға орналасады.','дайын өрнектің ені 50 см және ол дәстүрлі ою сияқты симметриялы.']}},
+ {tag:'rot',ill:`<svg class="ill" viewBox="0 0 300 150" aria-hidden="true"><g transform="translate(150 75)">${[0,60,120,180,240,300].map(a=>`<path d="M0 0C14 -18 10 -50 0 -62C-10 -50 -14 -18 0 0Z" transform="rotate(${a})" fill="${a?'var(--skyf)':'var(--redf)'}" stroke="${a?'var(--sky)':'var(--red)'}" stroke-width="2"/>`).join('')}<circle r="5" fill="var(--gold)"/></g></svg>`,ans:60,tol:0,load:{type:'rot',ang:60,cx:0,cy:0,pts:[[0,0],[1,2],[0,5],[-1,2]]},
+  en:{h:'A rosette on a dastarkhan plate',q:'A plate decoration has 6 identical petals around its centre. Through what angle must one petal be rotated about the centre to land exactly on the next petal?',ask:'angle in degrees',d:['centre of the plate = centre of rotation O; 6 congruent petals; one full turn is 360°.','rotational symmetry of order 6: θ = 360° ÷ 6.','θ = 60° anticlockwise; repeating it 6 times gives the whole rosette (6 × 60° = 360°).','cos 60° = 0.5 but sin 60° = √3/2 ≈ 0.87, so some petal tips have irrational coordinates; rounding to 0.01 cm is finer than a brush stroke.','after 6 rotations the petal returns to its start, so the pattern closes with no gap.']},
+  ru:{h:'Розетка на тарелке для дастархана',q:'Узор на тарелке состоит из 6 одинаковых лепестков вокруг центра. На какой угол нужно повернуть один лепесток вокруг центра, чтобы он точно совпал со следующим?',ask:'угол в градусах',d:['центр тарелки — центр поворота O; 6 равных лепестков; полный оборот — 360°.','поворотная симметрия 6-го порядка: θ = 360° ÷ 6.','θ = 60° против часовой стрелки; 6 таких поворотов дают всю розетку (6 × 60° = 360°).','cos 60° = 0,5, но sin 60° = √3/2 ≈ 0,87, поэтому у некоторых кончиков координаты иррациональны; округление до 0,01 см точнее мазка кисти.','после 6 поворотов лепесток возвращается на место, узор замыкается без зазоров.']},
+  kz:{h:'Дастарқан табағындағы розетка',q:'Табақтағы өрнек центрді айнала орналасқан 6 бірдей жапырақшадан тұрады. Бір жапырақшаны келесісімен дәл беттестіру үшін центрді айнала қандай бұрышқа бұру керек?',ask:'бұрыш (градус)',d:['табақтың центрі — O бұру центрі; 6 тең жапырақша; толық айналым — 360°.','6-ретті бұрылу симметриясы: θ = 360° ÷ 6.','θ = 60° сағат тіліне қарсы; осындай 6 бұру бүкіл розетканы береді (6 × 60° = 360°).','cos 60° = 0,5, ал sin 60° = √3/2 ≈ 0,87, сондықтан кейбір ұштардың координаталары иррационал; 0,01 см-ге дейін дөңгелектеу қылқалам ізінен дәлірек.','6 бұрудан кейін жапырақша орнына қайтады, өрнек саңылаусыз тұйықталады.']}},
+ {tag:'dil',ill:`<svg class="ill" viewBox="0 0 300 150" aria-hidden="true"><path d="M20 140H280" stroke="var(--mute)" stroke-width="2"/><g fill="var(--skyf)" stroke="var(--sky)" stroke-width="2"><path d="M90 140 96 50 104 50 110 140Z"/></g><circle cx="100" cy="40" r="14" fill="var(--gold)"/><g fill="var(--redf)" stroke="var(--red)" stroke-width="2"><path d="M196 140 198 110 202 110 204 140Z"/></g><circle cx="200" cy="106" r="5" fill="var(--gold)"/><text x="100" y="20" font-size="13" text-anchor="middle" fill="var(--ink)">≈ 105 m</text><text x="200" y="92" font-size="13" text-anchor="middle" fill="var(--ink)">1 : 350</text></svg>`,ans:30,tol:0.5,load:{type:'dil',k:1/3,cx:0,cy:-6,pts:[[-1,-6],[1,-6],[0.5,3],[1.5,4],[0,6],[-1.5,4],[-0.5,3]],lb:false},
+  en:{h:'A desk model of Baiterek',q:'The Baiterek tower in Astana is about 105 m tall. A student builds a model with scale factor k = 1/350. How tall is the model, in centimetres?',ask:'model height (cm)',d:['real height about 105 m; scale factor k = 1/350; centre of homothety = the base of the tower.','homothety: model length = k × real length.','105 m ÷ 350 = 0.3 m = 30 cm. The footprint area is multiplied by k² = 1/122 500.','the real height is “about 105 m”, so the model is given to the nearest cm (30 cm); more decimals would be false precision.','30 cm fits on a school desk or shelf, so k = 1/350 is a sensible choice.']},
+  ru:{h:'Модель Байтерека для стола',q:'Высота монумента Байтерек в Астане около 105 м. Ученик делает модель с коэффициентом k = 1/350. Какой высоты будет модель в сантиметрах?',ask:'высота модели (см)',d:['реальная высота около 105 м; коэффициент k = 1/350; центр гомотетии — основание башни.','гомотетия: длина модели = k × реальная длина.','105 м ÷ 350 = 0,3 м = 30 см. Площадь основания умножается на k² = 1/122 500.','реальная высота дана как «около 105 м», поэтому ответ округляем до см (30 см); больше знаков — ложная точность.','30 см помещается на парту или полку, значит k = 1/350 выбран разумно.']},
+  kz:{h:'Бәйтеректің үстел үстіндегі макеті',q:'Астанадағы Бәйтерек монументінің биіктігі шамамен 105 м. Оқушы k = 1/350 коэффициентімен макет жасайды. Макеттің биіктігі неше сантиметр болады?',ask:'макет биіктігі (см)',d:['нақты биіктік шамамен 105 м; коэффициент k = 1/350; гомотетия центрі — мұнараның табаны.','гомотетия: макет ұзындығы = k × нақты ұзындық.','105 м ÷ 350 = 0,3 м = 30 см. Табан ауданы k² = 1/122 500-ге көбейеді.','нақты биіктік «шамамен 105 м» деп берілген, сондықтан жауапты см-ге дейін дөңгелектейміз (30 см); артық таңбалар — жалған дәлдік.','30 см парта немесе сөре үстіне сыяды, демек k = 1/350 дұрыс таңдалған.']}},
+ {tag:'trans',ill:`<svg class="ill" viewBox="0 0 300 150" aria-hidden="true"><rect x="20" y="10" width="260" height="130" fill="none" stroke="var(--mute)" stroke-width="3"/><rect x="40" y="30" width="70" height="35" fill="var(--skyf)" stroke="var(--sky)" stroke-width="2"/><rect x="150" y="80" width="70" height="35" fill="var(--redf)" stroke="var(--red)" stroke-width="2"/><path d="M110 65 150 80" stroke="var(--gold)" stroke-width="2.5"/></svg>`,ans:Math.sqrt(20)*0.5,tol:0.01,load:{type:'trans',a:4,b:-2,pts:[[-4,1],[-1,1],[-1,3],[-4,3]]},
+  en:{h:'Moving a desk in a dorm room',q:'On a floor plan 1 square = 0.5 m. A desk is moved by the vector v = (4, −2) squares. How far does the desk really move, in metres?',ask:'distance (m)',d:['pre-image: the desk; translation vector v = (4, −2); scale 1 square = 0.5 m.','translation; distance moved = |v| = √(a² + b²), then convert using the scale.','|v| = √(16 + 4) = √20 ≈ 4.47 squares; 4.47 × 0.5 ≈ 2.24 m.','√20 is irrational, so the answer is rounded to the nearest centimetre (2.24 m), the precision of a tape measure.','a typical room is 3–5 m wide, so moving a desk about 2 m across it is realistic.']},
+  ru:{h:'Переставляем стол в комнате общежития',q:'На плане комнаты 1 клетка = 0,5 м. Стол сдвигают на вектор v = (4, −2) клетки. На сколько метров на самом деле переместится стол?',ask:'расстояние (м)',d:['прообраз — стол; вектор переноса v = (4, −2); масштаб 1 клетка = 0,5 м.','параллельный перенос; длина сдвига = |v| = √(a² + b²), затем переводим по масштабу.','|v| = √(16 + 4) = √20 ≈ 4,47 клетки; 4,47 × 0,5 ≈ 2,24 м.','√20 — иррациональное число, поэтому округляем до сантиметра (2,24 м) — это точность рулетки.','обычная комната шириной 3–5 м, так что сдвиг стола примерно на 2 м реален.']},
+  kz:{h:'Жатақхана бөлмесінде үстелді жылжыту',q:'Бөлме жоспарында 1 тор = 0,5 м. Үстел v = (4, −2) тор векторына жылжытылды. Үстел шын мәнінде неше метрге жылжыды?',ask:'қашықтық (м)',d:['бастапқы фигура — үстел; көшіру векторы v = (4, −2); масштаб 1 тор = 0,5 м.','параллель көшіру; жылжу қашықтығы = |v| = √(a² + b²), содан кейін масштаб бойынша аударамыз.','|v| = √(16 + 4) = √20 ≈ 4,47 тор; 4,47 × 0,5 ≈ 2,24 м.','√20 — иррационал сан, сондықтан сантиметрге дейін дөңгелектейміз (2,24 м) — рулетканың дәлдігі.','әдеттегі бөлменің ені 3–5 м, сондықтан үстелді шамамен 2 м-ге жылжыту шынайы.']}}];
+function buildRL(){const dl=T('dl');$('rlist').innerHTML=RL.map((r,i)=>{const x=L3(r);return `<article class="card">${r.ill}<p class="lbl" style="margin:0">${T(r.tag)}</p><h3>${x.h}</h3><p>${x.q}</p><dl class="dl">${x.d.map((b,j)=>`<dt>${dl[j]}</dt><dd>${b}</dd>`).join('')}</dl><form class="ans" data-r="${i}"><label>${x.ask} <input type="number" step="any" required></label><button class="btn">${T('check')}</button><button type="button" class="btn" data-rl="${i}">${T('showLab')}</button><span class="fb"></span></form></article>`}).join('')}
+$('rlist').addEventListener('submit',e=>{const fm=e.target.closest('form[data-r]');if(!fm)return;e.preventDefault();const r=RL[+fm.dataset.r],v=parseFloat(fm.querySelector('input').value),ok=Math.abs(v-r.ans)<=r.tol+1e-9,fb=fm.querySelector('.fb');fb.className='fb '+(ok?'ok':'no');fb.textContent=ok?T('ok'):T('rlNo')});
+$('rlist').addEventListener('click',e=>{const b=e.target.closest('[data-rl]');if(b)load(Object.assign({lb:true},RL[+b.dataset.rl].load))});
+
+// ================= quiz =================
+let Q,sc={ok:0,all:0,st:0};const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const QL={x:'y = 0',y:'x = 0',yx:'y = x',ynx:'y = −x'};
+function newQ(){const ty=['trans','rot','refl','dil'][ri(0,3)];let A=[ri(-6,6),ri(-6,6)];if(!A[0]&&!A[1])A=[2,-3];let s={type:ty,cx:0,cy:0,lk:0};
+  if(ty==='trans'){s.a=ri(-5,5)||2;s.b=ri(-5,5)||-1}
+  if(ty==='rot')s.ang=[90,180,270,-90][ri(0,3)];
+  if(ty==='refl')s.line=['x','y','yx','ynx'][ri(0,3)];
+  if(ty==='dil'){s.k=[2,3,-1,-2,0.5][ri(0,4)];if(s.k===0.5)A=A.map(v=>v%2?v+1:v)}
+  Q={A,s,B:map(A,s,1).map(r2),ans:false};qText();$('qx').value='';$('qy').value='';$('qFb').textContent='';$('qSol').textContent=''}
+function qRule(){const s=Q.s;return s.type==='trans'?`(x, y) → (x${sg(s.a)}, y${sg(s.b)})`:s.type==='rot'?{90:'(x, y) → (−y, x)',180:'(x, y) → (−x, −y)',270:'(x, y) → (y, −x)'}[((s.ang%360)+360)%360]:s.type==='refl'?{x:'(x, y) → (x, −y)',y:'(x, y) → (−x, y)',yx:'(x, y) → (y, x)',ynx:'(x, y) → (−y, −x)'}[s.line]:`(x, y) → (${fk(s.k)}x, ${fk(s.k)}y)`}
+function qText(){const q=T('q'),s=Q.s,A=P(...Q.A);$('qText').textContent=s.type==='trans'?q.trans(A,`(${f(s.a)}, ${f(s.b)})`):s.type==='rot'?q.rot(A,f(s.ang)):s.type==='refl'?q.refl(A,QL[s.line]):q.dil(A,fk(s.k));
+  if(Q.ans){$('qFb').textContent=Q.ok?T('ok'):T('no');$('qSol').textContent=q.sol(qRule(),A,P(...Q.B))}}
+$('qForm').addEventListener('submit',e=>{e.preventDefault();const ok=Math.abs(parseFloat($('qx').value)-Q.B[0])<.011&&Math.abs(parseFloat($('qy').value)-Q.B[1])<.011;sc.all++;if(ok){sc.ok++;sc.st++}else sc.st=0;
+  Q.ans=true;Q.ok=ok;$('qFb').className='fb '+(ok?'ok':'no');qText();$('sOk').textContent=sc.ok;$('sAll').textContent=sc.all;$('sSt').textContent=sc.st});
+$('qNew').addEventListener('click',newQ);
+
+// ================= glossary & books =================
+const GL=[['transformation','преобразование','түрлендіру'],['pre-image (object)','прообраз','бастапқы фигура (прообраз)'],['image','образ','бейне'],['movement (isometry)','движение','қозғалыс'],['translation','параллельный перенос','параллель көшіру'],['vector','вектор','вектор'],['rotation','поворот','бұру'],['centre of rotation','центр поворота','бұру центрі'],['angle of rotation','угол поворота','бұру бұрышы'],['clockwise / anticlockwise','по часовой / против часовой стрелки','сағат тілімен / сағат тіліне қарсы'],['reflection','осевая симметрия (отражение)','осьтік симметрия'],['line of reflection (mirror line)','ось симметрии','симметрия осі'],['homothety (dilation)','гомотетия','гомотетия'],['centre of homothety','центр гомотетии','гомотетия центрі'],['scale factor','коэффициент гомотетии','гомотетия коэффициенті'],['enlargement / reduction','увеличение / уменьшение','үлкейту / кішірейту'],['congruent','равный (конгруэнтный)','тең (конгруэнтті)'],['similar','подобный','ұқсас'],['invariant point','неподвижная точка','қозғалмайтын нүкте'],['orientation','ориентация','бағдар'],['coordinate plane','координатная плоскость','координаталық жазықтық'],['perpendicular bisector','серединный перпендикуляр','орта перпендикуляр']];
+$('gl').innerHTML=GL.map(r=>'<tr>'+r.map((c,i)=>`<td data-l="${['English','Русский','Қазақша'][i]}" style="white-space:normal">${c}</td>`).join('')+'</tr>').join('');
+const OUP='https://oup.es/teaching/international-schools/mathematics/oxford-ib-middle-years-programme-mathematics';
+const BK=[
+ [{en:'Kazakhstan school textbooks',ru:'Учебники Казахстана',kz:'Қазақстан мектеп оқулықтары'},[
+  ['Электронные версии учебников 1–11 классов','https://www.gov.kz/memleket/entities/edu/documents/details/892700?lang=ru',{en:'Official Ministry of Education list with e-versions; find Geometry 9 for your publisher (Astana Kitap, Atamura, Mektep)',ru:'Официальный список Министерства просвещения с электронными версиями; найдите «Геометрию 9» своего издательства (Астана кітап, Атамұра, Мектеп)',kz:'Оқу-ағарту министрлігінің электрондық нұсқалары бар ресми тізімі; өз баспаңыздың «Геометрия 9» оқулығын табыңыз (Астана кітап, Атамұра, Мектеп)'}],
+  ['1–11-сынып оқулықтарының электрондық нұсқалары','https://www.gov.kz/memleket/entities/edu/documents/details/892700?lang=kk',{en:'The same official list in Kazakh',ru:'Тот же официальный список на казахском',kz:'Сол ресми тізім қазақ тілінде'}],
+  ['Л. С. Атанасян и др. Геометрия 7–9','https://www.google.com/search?q=%D0%90%D1%82%D0%B0%D0%BD%D0%B0%D1%81%D1%8F%D0%BD+%D0%93%D0%B5%D0%BE%D0%BC%D0%B5%D1%82%D1%80%D0%B8%D1%8F+7-9+%D0%B4%D0%B2%D0%B8%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F',{en:'Classic Russian-language textbook; the chapter on movements covers translation, rotation and symmetry',ru:'Классический учебник; глава «Движения» — перенос, поворот, симметрия',kz:'Орыс тіліндегі классикалық оқулық; «Қозғалыстар» тарауы — көшіру, бұру, симметрия'}]]],
+ [{en:'IB MYP textbooks',ru:'Учебники IB MYP',kz:'IB MYP оқулықтары'},[
+  ['MYP Mathematics 4&5 Standard (Oxford)',OUP,{en:'Harrison, Huizink, Sproat-Clements, Torres-Skoumal; topic 5.2 Geometric transformations',ru:'Harrison, Huizink, Sproat-Clements, Torres-Skoumal; тема 5.2 Geometric transformations',kz:'Harrison, Huizink, Sproat-Clements, Torres-Skoumal; 5.2 Geometric transformations тақырыбы'}],
+  ['MYP Mathematics 4&5 Extended (Oxford)',OUP,{en:'Same series with extended skills for students heading to DP Mathematics',ru:'Та же серия, расширенный уровень для перехода в DP',kz:'Сол серия, DP-ға дайындалатындарға арналған кеңейтілген деңгей'}],
+  ['Haese Mathematics: MYP 4, MYP 5','https://www.haesemathematics.com',{en:'Another widely used MYP series with transformation chapters',ru:'Ещё одна популярная серия MYP с главами о преобразованиях',kz:'Түрлендірулер тараулары бар тағы бір танымал MYP сериясы'}]]],
+ [{en:'Free open textbooks',ru:'Бесплатные открытые учебники',kz:'Тегін ашық оқулықтар'},[
+  ['CK-12 Geometry (Second Edition): Transformations','https://www.ck12.org/book/ck-12-geometry-second-edition/section/12.5/',{en:'Free online chapter: translations, reflections, rotations, compositions',ru:'Бесплатная глава: переносы, отражения, повороты, композиции',kz:'Тегін тарау: көшіру, шағылысу, бұру, композиция'}],
+  ['CK-12 Geometry, Chapter 9 Transformations (PDF)','https://teachers.mpcsd.org/mdoroquez/pages/documents/geo/geobook/Chapter%209.pdf',{en:'Symmetry, translations and vectors, reflections, rotations, dilations, tessellations',ru:'Симметрия, переносы и векторы, отражения, повороты, гомотетии, паркеты',kz:'Симметрия, көшіру мен векторлар, шағылысу, бұру, гомотетия, паркеттер'}],
+  ['Illustrative Mathematics Grade 8, Unit 1','https://math.libretexts.org/Bookshelves/PreAlgebra/Pre-Algebra_II_(Illustrative_Mathematics_-_Grade_8)/01:_Rigid_Transformations_and_Congruence',{en:'Rigid transformations and congruence, open licence (LibreTexts)',ru:'Движения и равенство фигур, открытая лицензия (LibreTexts)',kz:'Қозғалыстар және фигуралар теңдігі, ашық лицензия (LibreTexts)'}],
+  ['IM 8.1 Rigid Transformations and Congruence','https://im.kendallhunt.com/MS/teachers/3/1/index.html',{en:'Lesson-by-lesson unit with practice problems',ru:'Раздел по урокам с задачами',kz:'Есептері бар сабақтарға бөлінген бөлім'}],
+  ['LibreTexts: Transformations','https://math.libretexts.org/Courses/Coalinga_College/Math_for_Educators_(MATH_010A_and_010B_CID120)/14%3A_Transformations',{en:'Translations, rotations, tessellations, reflections and dilations',ru:'Переносы, повороты, паркеты, отражения и гомотетии',kz:'Көшіру, бұру, паркеттер, шағылысу және гомотетия'}],
+  ['CKMath Unit 1 (Core Knowledge)','https://www.coreknowledge.org/free-resource/ckmath-unit-1-rigid-transformations-and-congruence/',{en:'Free teacher guide and student workbook',ru:'Бесплатное пособие для учителя и рабочая тетрадь',kz:'Мұғалімге тегін нұсқаулық және жұмыс дәптері'}]]],
+ [{en:'Interactive and video',ru:'Интерактив и видео',kz:'Интерактив және видео'},[
+  ['Khan Academy: Geometry','https://www.khanacademy.org/math/geometry',{en:'Videos and exercises on transformations, congruence and similarity',ru:'Видео и упражнения: преобразования, равенство, подобие',kz:'Бейнесабақтар мен жаттығулар: түрлендіру, теңдік, ұқсастық'}],
+  ['Khan Academy: Performing transformations','https://www.khanacademy.org/math/geometry-essentials/x4ed6fe35e53aafaa:performing-transformations',{en:'Practice translating, rotating, reflecting and dilating',ru:'Практика: перенос, поворот, отражение, гомотетия',kz:'Жаттығу: көшіру, бұру, шағылысу, гомотетия'}],
+  ['GeoGebra: Geometry Transformations','https://www.geogebra.org/m/sfzzwDjX',{en:'Discovery applets by W. Owens and T. Brzezinski',ru:'Интерактивные апплеты W. Owens и T. Brzezinski',kz:'W. Owens пен T. Brzezinski интерактивті апплеттері'}],
+  ['GeoGebra: Transformations book','https://www.geogebra.org/m/mys8t9tl',{en:'One worksheet for each of the four transformations',ru:'По одному листу на каждое из четырёх преобразований',kz:'Төрт түрлендірудің әрқайсысына бір парақ'}],
+  ['Math is Fun: Transformations','https://www.mathsisfun.com/geometry/transformations.html',{en:'Short, clear explanations with pictures',ru:'Короткие понятные объяснения с картинками',kz:'Суреттері бар қысқа әрі түсінікті түсіндірмелер'}]]],
+ [{en:'Deeper books on symmetry',ru:'Книги для углублённого изучения',kz:'Тереңірек оқуға арналған кітаптар'},[
+  ['I. M. Yaglom, Geometric Transformations','https://openlibrary.org/search?q=Yaglom+Geometric+Transformations',{en:'Classic problem book on movements and similarity (MAA)',ru:'Классический задачник о движениях и подобии (И. М. Яглом)',kz:'Қозғалыстар мен ұқсастық туралы классикалық есептер жинағы (И. М. Яглом)'}],
+  ['G. E. Martin, Transformation Geometry','https://openlibrary.org/search?q=Martin+Transformation+Geometry+Introduction+to+Symmetry',{en:'An introduction to symmetry through transformations (Springer)',ru:'Введение в симметрию через преобразования (Springer)',kz:'Түрлендірулер арқылы симметрияға кіріспе (Springer)'}],
+  ['H. S. M. Coxeter & S. L. Greitzer, Geometry Revisited','https://openlibrary.org/search?q=Geometry+Revisited+Coxeter',{en:'Chapter on transformations, for olympiad-style problems',ru:'Глава о преобразованиях, олимпиадные задачи',kz:'Түрлендірулер тарауы, олимпиадалық есептер'}],
+  ['Hermann Weyl, Symmetry','https://openlibrary.org/search?q=Hermann+Weyl+Symmetry',{en:'How reflection and rotation create ornaments in art and nature',ru:'Как отражения и повороты создают орнаменты в искусстве и природе',kz:'Шағылысу мен бұру өнер мен табиғаттағы өрнектерді қалай жасайды'}],
+  ['Ian Stewart, Symmetry: A Very Short Introduction','https://openlibrary.org/search?q=Ian+Stewart+Symmetry+Very+Short+Introduction',{en:'Readable overview of the mathematics of symmetry',ru:'Доступный обзор математики симметрии',kz:'Симметрия математикасына түсінікті шолу'}]]]];
+function buildBK(){$('bk').innerHTML=BK.map(([h,ls])=>`<div class="box"><h3>${L3(h)}</h3><ul>${ls.map(([n,u,d])=>`<li><a href="${u}" target="_blank" rel="noopener">${n}</a><span>${L3(d)}</span></li>`).join('')}</ul></div>`).join('')}
+
+// ================= apply language =================
+function applyLang(){document.documentElement.lang=lang==='kz'?'kk':lang;
+  document.querySelectorAll('[data-i]').forEach(e=>{e.innerHTML=T(e.dataset.i)});
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
+  $('cnote').hidden=lang==='en';$('play').textContent=playing?T('pause'):T('play');
+  buildChips();buildRL();buildBK();syncUI();explain();draw();if(Q)qText()}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;store.set('ornek-lang',lang);applyLang()}));
+const hh=()=>document.documentElement.style.setProperty('--hh',$('top').offsetHeight+'px');const hro=new ResizeObserver(hh);hro.observe($('top'));
+
+syncSpeed();syncHist();newQ();applyLang();t=0;setTimeout(play,400);
+}
+</script>
+</body>
+</html>
